@@ -126,6 +126,17 @@ public extension DonutChartView where CenterContent == AnyView {
         centerLabel: String? = nil,
         centerColor: Color = .secondary
     ) {
+        let centerView: AnyView
+        if let centerLabel, !centerLabel.isEmpty {
+            centerView = AnyView(
+                Text(centerLabel)
+                    .font(.vazirCaption)
+                    .foregroundColor(centerColor)
+                    .multilineTextAlignment(.center)
+            )
+        } else {
+            centerView = AnyView(EmptyView())
+        }
         self.init(
             values: values,
             colors: colors,
@@ -133,16 +144,7 @@ public extension DonutChartView where CenterContent == AnyView {
             strokeWidth: strokeWidth,
             trackColor: trackColor
         ) {
-            if let centerLabel, !centerLabel.isEmpty {
-                AnyView(
-                    Text(centerLabel)
-                        .font(.vazirCaption)
-                        .foregroundColor(centerColor)
-                        .multilineTextAlignment(.center)
-                )
-            } else {
-                AnyView(EmptyView())
-            }
+            centerView
         }
     }
 }
