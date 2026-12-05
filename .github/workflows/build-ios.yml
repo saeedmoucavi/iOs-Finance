@@ -1,0 +1,200 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - "v*"
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+    inputs:
+      create_release:
+        description: "Publish FinanceiOS.ipa as a GitHub Release"
+        required: false
+        type: boolean
+        default: true
+      release_tag:
+        description: "Optional GitHub Release tag (e.g. v1.0.0; leave empty for auto tag)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Test & Build Unsigned IPA
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Inspect Xcode environment
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Install XcodeGen
+        run: |
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+
+      - name: Generate Xcode project
+        run: |
+          xcodegen generate --spec project.yml
+
+      - name: Select available iPhone Simulator
+        id: simulator
+        run: |
+          SIM_UDID=$(python3 - <<'PY'
+          import json, re, subprocess, sys
+
+          raw = subprocess.check_output(
+              ["xcrun", "simctl", "list", "devices", "available", "--json"],
+              text=True,
+          )
+          data = json.loads(raw)
+
+          def runtime_ver(key: str):
+              m = re.search(r"iOS-(\d+)-(\d+)", key)
+              return (int(m.group(1)), int(m.group(2))) if m else (-1, -1)
+
+          candidates = []
+          for runtime, devs in data.get("devices", {}).items():
+              if "iOS" not in runtime:
+                  continue
+              ver = runtime_ver(runtime)
+              for d in devs:
+                  if not d.get("isAvailable", False):
+                      continue
+                  name = d.get("name", "")
+                  if "iPhone" not in name:
+                      continue
+                  # Prefer newer iOS runtimes and standard/Pro iPhones
+                  pref = 1 if ("Pro" in name or re.search(r"iPhone \d+", name)) else 0
+                  candidates.append((ver, pref, name, d["udid"]))
+
+          if not candidates:
+              sys.stderr.write("No available iPhone Simulator found!\n")
+              sys.exit(1)
+
+          candidates.sort(key=lambda x: (x[0], x[1], x[2]), reverse=True)
+          best = candidates[0]
+          sys.stderr.write(f"Selected simulator: {best[2]} (iOS {best[0][0]}.{best[0][1]}, UDID {best[3]})\n")
+          print(best[3])
+          PY
+          )
+          echo "udid=${SIM_UDID}" >> "$GITHUB_OUTPUT"
+
+      - name: Run unit tests on iPhone Simulator
+        run: |
+          xcodebuild test \
+            -project FinanceiOS.xcodeproj \
+            -scheme FinanceiOS \
+            -configuration Debug \
+            -destination "platform=iOS Simulator,id=${{ steps.simulator.outputs.udid }}" \
+            -derivedDataPath build/DerivedData \
+            -resultBundlePath build/TestResults.xcresult
+
+      - name: Build unsigned Release app for iOS device
+        run: |
+          xcodebuild build \
+            -project FinanceiOS.xcodeproj \
+            -scheme FinanceiOS \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Package FinanceiOS.ipa
+        run: |
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/FinanceiOS.app"
+          if [ ! -d "$APP_PATH" ]; then
+            echo "Error: $APP_PATH not found!"
+            exit 1
+          fi
+          rm -rf build/ipa FinanceiOS.ipa
+          mkdir -p build/ipa/Payload
+          cp -R "$APP_PATH" build/ipa/Payload/FinanceiOS.app
+          rm -rf build/ipa/Payload/FinanceiOS.app/_CodeSignature
+          (cd build/ipa && zip -qry ../../FinanceiOS.ipa Payload)
+          ls -lh FinanceiOS.ipa
+          unzip -l FinanceiOS.ipa | head -n 30
+
+      - name: Upload FinanceiOS.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FinanceiOS-ipa
+          path: FinanceiOS.ipa
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Upload test results artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: FinanceiOS-TestResults
+          path: build/TestResults.xcresult
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Publish GitHub Release with FinanceiOS.ipa
+        if: >-
+          startsWith(github.ref, 'refs/tags/v') ||
+          (github.event_name == 'workflow_dispatch' && inputs.create_release)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            PRERELEASE_FLAG=""
+          else
+            INPUT_TAG="${{ inputs.release_tag }}"
+            if [ -n "$INPUT_TAG" ]; then
+              TAG="$INPUT_TAG"
+              PRERELEASE_FLAG=""
+            else
+              TAG="v1.0.0-build.${GITHUB_RUN_NUMBER}"
+              PRERELEASE_FLAG="--prerelease"
+            fi
+          fi
+
+          NOTES=$(cat <<'EOF'
+          ## داشبورد مالی (FinanceiOS) — Unsigned iOS Build
+
+          این فایل `FinanceiOS.ipa` به‌صورت بدون امضا (Unsigned) توسط GitHub Actions ساخته شده است و می‌توانید با یکی از ابزارهای زیر آن را روی آیفون خود نصب کنید:
+          - **Sideloadly** (ویندوز / مک — ساده‌ترین روش برای کاربران ویندوز)
+          - **AltStore** یا **SideStore** (نصب با Apple ID رایگان)
+          - **TrollStore** (نصب دائمی در نسخه‌های پشتیبانی‌شده iOS)
+
+          ---
+
+          This `FinanceiOS.ipa` is an unsigned Release build produced by GitHub Actions. Install it on your iPhone using **Sideloadly**, **AltStore**, **SideStore**, or **TrollStore**. Fully compatible with `finance.db` from FinanceWeb, Windows, and Android.
+          EOF
+          )
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" FinanceiOS.ipa --clobber
+          else
+            gh release create "$TAG" FinanceiOS.ipa \
+              --target "${GITHUB_SHA}" \
+              --title "FinanceiOS ${TAG}" \
+              --notes "$NOTES" \
+              $PRERELEASE_FLAG
+          fi
