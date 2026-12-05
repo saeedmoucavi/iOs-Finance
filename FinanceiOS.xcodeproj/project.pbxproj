@@ -1,0 +1,831 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0DFCA340E61BD9B14D1EE603 /* MoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87E9E008EE730386FF04E8E4 /* MoreView.swift */; };
+		0F026E602E93D871190E8C3E /* SharedControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73CBE1675D18E32D4F667232 /* SharedControls.swift */; };
+		0FA76696BF34539956572780 /* ListsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3248BC2204139306A34DFBE3 /* ListsView.swift */; };
+		10F93F36E4AEAC5E98E5F186 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2BD55C42685D43D2FD5524E /* SettingsView.swift */; };
+		1197B1F867903FC279D626C8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 69872C9FC52BD3575FA776D2 /* Assets.xcassets */; };
+		14EFE2913F3F17DD5AFA0726 /* Vazirmatn-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8408DF921EF5650F5E144562 /* Vazirmatn-Regular.ttf */; };
+		1825AF9D4C312E293BBC2CDF /* LoanPlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 716E6B0CD6438959879F0C42 /* LoanPlanView.swift */; };
+		1C4EDA9ED0D3D1EB7CD00C48 /* FinanceiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 455E525CC9325AE27A0B8F89 /* FinanceiOSApp.swift */; };
+		2AC9FC151352FC2ECEC49617 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7776A1D4175B9020CFEA0A6A /* Models.swift */; };
+		399019850A2542AB84033FA0 /* NameDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F27A8FD36BCDF2073C42CEA /* NameDialog.swift */; };
+		3BB1D1649CA5289F6C7D8BD4 /* CardStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1D5BD59D58DF98FDCBDFF12 /* CardStyles.swift */; };
+		409D20B041213A66534A28A4 /* Charts.swift in Sources */ = {isa = PBXBuildFile; fileRef = F83348FBADED9426A3C77CBA /* Charts.swift */; };
+		45E4D52AE1C3D1DA96B3AA32 /* AssetAdjustDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B66833D9D513536834480BB /* AssetAdjustDialog.swift */; };
+		489DE15695F5DFB187AF17D3 /* JalaliCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9B58E28C2CB34FDDE5A9957 /* JalaliCalendar.swift */; };
+		4A7DE566144E45FD27FC2E27 /* ThemePalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 260BF032BC57606052AD957E /* ThemePalette.swift */; };
+		4E71FC682643507C6561EB70 /* DebtSettleDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB5CD5D041E55B512BF54DB2 /* DebtSettleDialog.swift */; };
+		53ECF0DBE13BD1A33DED3721 /* AppIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47DA76D97EA6B198578BC2D1 /* AppIcons.swift */; };
+		603FE8C01BB6BC13D1908BCF /* PinSetupDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9B439DCA1A68FB75D2BCEB4 /* PinSetupDialog.swift */; };
+		7D9DE989C45B4737E6AD4810 /* SecurityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB2941BA2F7210DC8506A52 /* SecurityService.swift */; };
+		834197C1EDFE9307EF97B2EF /* Vazirmatn-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0B545E79587F8094856E3D06 /* Vazirmatn-Medium.ttf */; };
+		85E23EF58D62A88105617C95 /* LockScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA4EFE525811629B8ACC2F7D /* LockScreenView.swift */; };
+		8DA2FCC8314426628F0E8196 /* AssetSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 827269DCBACC39A185D9FA04 /* AssetSheet.swift */; };
+		8FCA3CCFE6EDC2A909D09F29 /* ExportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACE897C23D62AC06260EC047 /* ExportService.swift */; };
+		90597412984B27E75D0ACB02 /* Vazirmatn-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A2D2038AA66955962B6CAA6D /* Vazirmatn-Bold.ttf */; };
+		923E45666FA7BC9ED5DE4B96 /* CategoryFilterDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60CF1D940CF9B3082C22CFC5 /* CategoryFilterDialog.swift */; };
+		92BE6160D3EC203DC0E7A6A5 /* MarketService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9695A79A1A1C0CE7E29A3822 /* MarketService.swift */; };
+		96322CCD78EC52A9F802F9AF /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 9788504A87C1FB2EFBBE6FA6 /* libsqlite3.tbd */; };
+		965F857559A35F18C9988F88 /* QuickAddSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FF79E8F16C0B3A54DCE7E62 /* QuickAddSheet.swift */; };
+		9931F8E409518229485959BE /* FinanceDB.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC4A85D78BBE005725733A14 /* FinanceDB.swift */; };
+		A08AB73940356B716B38F0CF /* DebtsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAF70510D44DB2ADE7AFF8E /* DebtsView.swift */; };
+		A89B87CC037632B1C30D7674 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 3A204F43D8F3DA1A70615647 /* PrivacyInfo.xcprivacy */; };
+		B2E378D149C19DDB878CE78D /* LoanSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E31A26F20BA46B6EFCAD3ADD /* LoanSheet.swift */; };
+		B6544CF601D414BB86E68E14 /* RootShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B9A3479B253193D6CB423D7 /* RootShellView.swift */; };
+		BAF7AA311F87081DE633989E /* FinanceiOSTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 733DDC2CBA72A342D4FEA8B9 /* FinanceiOSTests.swift */; };
+		BE84A341000CFE679ECE662F /* ReportsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F466A440FECC051D649842C3 /* ReportsView.swift */; };
+		C3C882A815CA694D80B92929 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 178015CF9DF687CE5A4DA3B9 /* Formatters.swift */; };
+		C88B380329906EA7064F2606 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC976A6DFA9B6247CCCF94A2 /* HomeView.swift */; };
+		CAC59539862855C3990423E7 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D43AA1EF20D3A09D39E426A /* AppStore.swift */; };
+		E3613BFACD776F5C8FEB2FEB /* Strings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E44D7DC19AE77D5CF5B4E29 /* Strings.swift */; };
+		E55C29962452B9257DEFE781 /* AssetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC1DCA885253E181B74AF428 /* AssetsView.swift */; };
+		EC08751DF9CE4197899B29F4 /* DebtSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D1709CC1F758763F751C631 /* DebtSheet.swift */; };
+		ED6A891C8794AC620948D2E3 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16F58D8D07F9A92BB467C615 /* Typography.swift */; };
+		F0C3762890AAABADA03BD0B5 /* PayInstallmentDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = D56D4574BA0EEA9D9AF2FDAD /* PayInstallmentDialog.swift */; };
+		F6E4EC44C94C371D2697CD2B /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 9788504A87C1FB2EFBBE6FA6 /* libsqlite3.tbd */; };
+		F825BC948CFB010761FEAF23 /* TransactionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B861EA4D3F8EE8338F3135A8 /* TransactionsView.swift */; };
+		FFFECA07159651DC49DD67F4 /* LoansView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CC4698921E898E2460A7017 /* LoansView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		11809352A555BC659DD7F622 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0236EAE1DDBC5B22A9F89AD5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 903CE8AE26E14F6E183EC44D;
+			remoteInfo = FinanceiOS;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1FFCA3DA5F4F02F25DDF17C5 /* FinanceiOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FinanceiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B191435A6ECAA778323F3D0F /* FinanceiOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FinanceiOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9788504A87C1FB2EFBBE6FA6 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
+		0B545E79587F8094856E3D06 /* Vazirmatn-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Vazirmatn-Medium.ttf"; sourceTree = "<group>"; };
+		0B9A3479B253193D6CB423D7 /* RootShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootShellView.swift; sourceTree = "<group>"; };
+		16F58D8D07F9A92BB467C615 /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		178015CF9DF687CE5A4DA3B9 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
+		260BF032BC57606052AD957E /* ThemePalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemePalette.swift; sourceTree = "<group>"; };
+		2F27A8FD36BCDF2073C42CEA /* NameDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NameDialog.swift; sourceTree = "<group>"; };
+		3248BC2204139306A34DFBE3 /* ListsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListsView.swift; sourceTree = "<group>"; };
+		3A204F43D8F3DA1A70615647 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		3E44D7DC19AE77D5CF5B4E29 /* Strings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Strings.swift; sourceTree = "<group>"; };
+		3EAF70510D44DB2ADE7AFF8E /* DebtsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtsView.swift; sourceTree = "<group>"; };
+		455E525CC9325AE27A0B8F89 /* FinanceiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinanceiOSApp.swift; sourceTree = "<group>"; };
+		47DA76D97EA6B198578BC2D1 /* AppIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIcons.swift; sourceTree = "<group>"; };
+		5B66833D9D513536834480BB /* AssetAdjustDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetAdjustDialog.swift; sourceTree = "<group>"; };
+		60CF1D940CF9B3082C22CFC5 /* CategoryFilterDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryFilterDialog.swift; sourceTree = "<group>"; };
+		69872C9FC52BD3575FA776D2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		716E6B0CD6438959879F0C42 /* LoanPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoanPlanView.swift; sourceTree = "<group>"; };
+		733DDC2CBA72A342D4FEA8B9 /* FinanceiOSTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinanceiOSTests.swift; sourceTree = "<group>"; };
+		73CBE1675D18E32D4F667232 /* SharedControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedControls.swift; sourceTree = "<group>"; };
+		7776A1D4175B9020CFEA0A6A /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		7FF79E8F16C0B3A54DCE7E62 /* QuickAddSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddSheet.swift; sourceTree = "<group>"; };
+		827269DCBACC39A185D9FA04 /* AssetSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetSheet.swift; sourceTree = "<group>"; };
+		8408DF921EF5650F5E144562 /* Vazirmatn-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Vazirmatn-Regular.ttf"; sourceTree = "<group>"; };
+		87E9E008EE730386FF04E8E4 /* MoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreView.swift; sourceTree = "<group>"; };
+		8D43AA1EF20D3A09D39E426A /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		9695A79A1A1C0CE7E29A3822 /* MarketService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarketService.swift; sourceTree = "<group>"; };
+		9CC4698921E898E2460A7017 /* LoansView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoansView.swift; sourceTree = "<group>"; };
+		9D1709CC1F758763F751C631 /* DebtSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtSheet.swift; sourceTree = "<group>"; };
+		A2D2038AA66955962B6CAA6D /* Vazirmatn-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Vazirmatn-Bold.ttf"; sourceTree = "<group>"; };
+		ACE897C23D62AC06260EC047 /* ExportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportService.swift; sourceTree = "<group>"; };
+		AE1428855C6B469A596632DF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B2BD55C42685D43D2FD5524E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		B861EA4D3F8EE8338F3135A8 /* TransactionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionsView.swift; sourceTree = "<group>"; };
+		B9B58E28C2CB34FDDE5A9957 /* JalaliCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JalaliCalendar.swift; sourceTree = "<group>"; };
+		CB5CD5D041E55B512BF54DB2 /* DebtSettleDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtSettleDialog.swift; sourceTree = "<group>"; };
+		D1D5BD59D58DF98FDCBDFF12 /* CardStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStyles.swift; sourceTree = "<group>"; };
+		D56D4574BA0EEA9D9AF2FDAD /* PayInstallmentDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PayInstallmentDialog.swift; sourceTree = "<group>"; };
+		D9B439DCA1A68FB75D2BCEB4 /* PinSetupDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinSetupDialog.swift; sourceTree = "<group>"; };
+		DA4EFE525811629B8ACC2F7D /* LockScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenView.swift; sourceTree = "<group>"; };
+		DC1DCA885253E181B74AF428 /* AssetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetsView.swift; sourceTree = "<group>"; };
+		DC4A85D78BBE005725733A14 /* FinanceDB.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinanceDB.swift; sourceTree = "<group>"; };
+		DC976A6DFA9B6247CCCF94A2 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		E31A26F20BA46B6EFCAD3ADD /* LoanSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoanSheet.swift; sourceTree = "<group>"; };
+		F466A440FECC051D649842C3 /* ReportsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportsView.swift; sourceTree = "<group>"; };
+		F83348FBADED9426A3C77CBA /* Charts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Charts.swift; sourceTree = "<group>"; };
+		FBB2941BA2F7210DC8506A52 /* SecurityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F001BC2AF9EB5498B3360756 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F6E4EC44C94C371D2697CD2B /* libsqlite3.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F115AF690239BFBFCB7B4DE6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				96322CCD78EC52A9F802F9AF /* libsqlite3.tbd in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		043C6CBB96D2CE27E18D3F10 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				7776A1D4175B9020CFEA0A6A /* Models.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		29B5B2F1D75BED74D2306F26 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				988B52925D64781A71046435 /* Fonts */,
+				69872C9FC52BD3575FA776D2 /* Assets.xcassets */,
+				AE1428855C6B469A596632DF /* Info.plist */,
+				3A204F43D8F3DA1A70615647 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		2D17C89EB2C5B87E8B0EC3B6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				9788504A87C1FB2EFBBE6FA6 /* libsqlite3.tbd */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		5151B46607EBC8890D8DFCC2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1FFCA3DA5F4F02F25DDF17C5 /* FinanceiOS.app */,
+				B191435A6ECAA778323F3D0F /* FinanceiOSTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		894F01051CB011F1B3E526A1 /* FinanceiOSTests */ = {
+			isa = PBXGroup;
+			children = (
+				733DDC2CBA72A342D4FEA8B9 /* FinanceiOSTests.swift */,
+			);
+			path = FinanceiOSTests;
+			sourceTree = "<group>";
+		};
+		988B52925D64781A71046435 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				A2D2038AA66955962B6CAA6D /* Vazirmatn-Bold.ttf */,
+				0B545E79587F8094856E3D06 /* Vazirmatn-Medium.ttf */,
+				8408DF921EF5650F5E144562 /* Vazirmatn-Regular.ttf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
+		9C3925A1C58D23473F08CCC0 = {
+			isa = PBXGroup;
+			children = (
+				AF419B7AE5E639B05C0440B1 /* FinanceiOS */,
+				894F01051CB011F1B3E526A1 /* FinanceiOSTests */,
+				2D17C89EB2C5B87E8B0EC3B6 /* Frameworks */,
+				5151B46607EBC8890D8DFCC2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A1B08C5F7CF47F3251F3B26E /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				D1D5BD59D58DF98FDCBDFF12 /* CardStyles.swift */,
+				260BF032BC57606052AD957E /* ThemePalette.swift */,
+				16F58D8D07F9A92BB467C615 /* Typography.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		AA633AEA9E51E9C11DB315C4 /* Shell */ = {
+			isa = PBXGroup;
+			children = (
+				DA4EFE525811629B8ACC2F7D /* LockScreenView.swift */,
+				0B9A3479B253193D6CB423D7 /* RootShellView.swift */,
+			);
+			path = Shell;
+			sourceTree = "<group>";
+		};
+		AC6FC91374B657F0A846B84A /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				8D43AA1EF20D3A09D39E426A /* AppStore.swift */,
+				ACE897C23D62AC06260EC047 /* ExportService.swift */,
+				DC4A85D78BBE005725733A14 /* FinanceDB.swift */,
+				178015CF9DF687CE5A4DA3B9 /* Formatters.swift */,
+				B9B58E28C2CB34FDDE5A9957 /* JalaliCalendar.swift */,
+				9695A79A1A1C0CE7E29A3822 /* MarketService.swift */,
+				FBB2941BA2F7210DC8506A52 /* SecurityService.swift */,
+				3E44D7DC19AE77D5CF5B4E29 /* Strings.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		AEE258D3154779B92B0BE94C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				C78241FB2E97507FCDAC04AF /* Screens */,
+				B1E25EE5F1C2DF6E78D3E757 /* Sheets */,
+				AA633AEA9E51E9C11DB315C4 /* Shell */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		AF419B7AE5E639B05C0440B1 /* FinanceiOS */ = {
+			isa = PBXGroup;
+			children = (
+				E88CAE685E6A1C75DED2D602 /* App */,
+				EA5E4C26D1438685675781CE /* Components */,
+				AC6FC91374B657F0A846B84A /* Core */,
+				043C6CBB96D2CE27E18D3F10 /* Models */,
+				29B5B2F1D75BED74D2306F26 /* Resources */,
+				A1B08C5F7CF47F3251F3B26E /* Theme */,
+				AEE258D3154779B92B0BE94C /* Views */,
+			);
+			path = FinanceiOS;
+			sourceTree = "<group>";
+		};
+		B1E25EE5F1C2DF6E78D3E757 /* Sheets */ = {
+			isa = PBXGroup;
+			children = (
+				5B66833D9D513536834480BB /* AssetAdjustDialog.swift */,
+				827269DCBACC39A185D9FA04 /* AssetSheet.swift */,
+				60CF1D940CF9B3082C22CFC5 /* CategoryFilterDialog.swift */,
+				CB5CD5D041E55B512BF54DB2 /* DebtSettleDialog.swift */,
+				9D1709CC1F758763F751C631 /* DebtSheet.swift */,
+				E31A26F20BA46B6EFCAD3ADD /* LoanSheet.swift */,
+				2F27A8FD36BCDF2073C42CEA /* NameDialog.swift */,
+				D56D4574BA0EEA9D9AF2FDAD /* PayInstallmentDialog.swift */,
+				D9B439DCA1A68FB75D2BCEB4 /* PinSetupDialog.swift */,
+				7FF79E8F16C0B3A54DCE7E62 /* QuickAddSheet.swift */,
+			);
+			path = Sheets;
+			sourceTree = "<group>";
+		};
+		C78241FB2E97507FCDAC04AF /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				DC1DCA885253E181B74AF428 /* AssetsView.swift */,
+				3EAF70510D44DB2ADE7AFF8E /* DebtsView.swift */,
+				DC976A6DFA9B6247CCCF94A2 /* HomeView.swift */,
+				3248BC2204139306A34DFBE3 /* ListsView.swift */,
+				716E6B0CD6438959879F0C42 /* LoanPlanView.swift */,
+				9CC4698921E898E2460A7017 /* LoansView.swift */,
+				87E9E008EE730386FF04E8E4 /* MoreView.swift */,
+				F466A440FECC051D649842C3 /* ReportsView.swift */,
+				B2BD55C42685D43D2FD5524E /* SettingsView.swift */,
+				B861EA4D3F8EE8338F3135A8 /* TransactionsView.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		E88CAE685E6A1C75DED2D602 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				455E525CC9325AE27A0B8F89 /* FinanceiOSApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		EA5E4C26D1438685675781CE /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				47DA76D97EA6B198578BC2D1 /* AppIcons.swift */,
+				F83348FBADED9426A3C77CBA /* Charts.swift */,
+				73CBE1675D18E32D4F667232 /* SharedControls.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		903CE8AE26E14F6E183EC44D /* FinanceiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 23746EFE221170E24101FE05 /* Build configuration list for PBXNativeTarget "FinanceiOS" */;
+			buildPhases = (
+				8682261519D15BD64A9E5D31 /* Sources */,
+				F001BC2AF9EB5498B3360756 /* Frameworks */,
+				E28FAD8F60ECDED9B4AD087A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FinanceiOS;
+			productName = FinanceiOS;
+			productReference = 1FFCA3DA5F4F02F25DDF17C5 /* FinanceiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F8CC88C4E26BEE72DB2ED6F6 /* FinanceiOSTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D2BE3DDC22BFECC3C59645DA /* Build configuration list for PBXNativeTarget "FinanceiOSTests" */;
+			buildPhases = (
+				B6F43314D0693B2B792DAE17 /* Sources */,
+				F115AF690239BFBFCB7B4DE6 /* Frameworks */,
+				2BD6B9B82414E6AB1198F133 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AC56FEA34320AF0CEBFE18E6 /* PBXTargetDependency */,
+			);
+			name = FinanceiOSTests;
+			productName = FinanceiOSTests;
+			productReference = B191435A6ECAA778323F3D0F /* FinanceiOSTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0236EAE1DDBC5B22A9F89AD5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					903CE8AE26E14F6E183EC44D = {
+						CreatedOnToolsVersion = 15.0;
+					};
+					F8CC88C4E26BEE72DB2ED6F6 = {
+						CreatedOnToolsVersion = 15.0;
+						TestTargetID = 903CE8AE26E14F6E183EC44D;
+					};
+				};
+			};
+			buildConfigurationList = 3D29D9F3A882C4202964FB56 /* Build configuration list for PBXProject "FinanceiOS" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = fa;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				fa,
+				en,
+				Base,
+			);
+			mainGroup = 9C3925A1C58D23473F08CCC0;
+			productRefGroup = 5151B46607EBC8890D8DFCC2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				903CE8AE26E14F6E183EC44D /* FinanceiOS */,
+				F8CC88C4E26BEE72DB2ED6F6 /* FinanceiOSTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E28FAD8F60ECDED9B4AD087A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				90597412984B27E75D0ACB02 /* Vazirmatn-Bold.ttf in Resources */,
+				834197C1EDFE9307EF97B2EF /* Vazirmatn-Medium.ttf in Resources */,
+				14EFE2913F3F17DD5AFA0726 /* Vazirmatn-Regular.ttf in Resources */,
+				1197B1F867903FC279D626C8 /* Assets.xcassets in Resources */,
+				A89B87CC037632B1C30D7674 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2BD6B9B82414E6AB1198F133 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8682261519D15BD64A9E5D31 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1C4EDA9ED0D3D1EB7CD00C48 /* FinanceiOSApp.swift in Sources */,
+				53ECF0DBE13BD1A33DED3721 /* AppIcons.swift in Sources */,
+				409D20B041213A66534A28A4 /* Charts.swift in Sources */,
+				0F026E602E93D871190E8C3E /* SharedControls.swift in Sources */,
+				CAC59539862855C3990423E7 /* AppStore.swift in Sources */,
+				8FCA3CCFE6EDC2A909D09F29 /* ExportService.swift in Sources */,
+				9931F8E409518229485959BE /* FinanceDB.swift in Sources */,
+				C3C882A815CA694D80B92929 /* Formatters.swift in Sources */,
+				489DE15695F5DFB187AF17D3 /* JalaliCalendar.swift in Sources */,
+				92BE6160D3EC203DC0E7A6A5 /* MarketService.swift in Sources */,
+				7D9DE989C45B4737E6AD4810 /* SecurityService.swift in Sources */,
+				E3613BFACD776F5C8FEB2FEB /* Strings.swift in Sources */,
+				2AC9FC151352FC2ECEC49617 /* Models.swift in Sources */,
+				3BB1D1649CA5289F6C7D8BD4 /* CardStyles.swift in Sources */,
+				4A7DE566144E45FD27FC2E27 /* ThemePalette.swift in Sources */,
+				ED6A891C8794AC620948D2E3 /* Typography.swift in Sources */,
+				E55C29962452B9257DEFE781 /* AssetsView.swift in Sources */,
+				A08AB73940356B716B38F0CF /* DebtsView.swift in Sources */,
+				C88B380329906EA7064F2606 /* HomeView.swift in Sources */,
+				0FA76696BF34539956572780 /* ListsView.swift in Sources */,
+				1825AF9D4C312E293BBC2CDF /* LoanPlanView.swift in Sources */,
+				FFFECA07159651DC49DD67F4 /* LoansView.swift in Sources */,
+				0DFCA340E61BD9B14D1EE603 /* MoreView.swift in Sources */,
+				BE84A341000CFE679ECE662F /* ReportsView.swift in Sources */,
+				10F93F36E4AEAC5E98E5F186 /* SettingsView.swift in Sources */,
+				F825BC948CFB010761FEAF23 /* TransactionsView.swift in Sources */,
+				45E4D52AE1C3D1DA96B3AA32 /* AssetAdjustDialog.swift in Sources */,
+				8DA2FCC8314426628F0E8196 /* AssetSheet.swift in Sources */,
+				923E45666FA7BC9ED5DE4B96 /* CategoryFilterDialog.swift in Sources */,
+				4E71FC682643507C6561EB70 /* DebtSettleDialog.swift in Sources */,
+				EC08751DF9CE4197899B29F4 /* DebtSheet.swift in Sources */,
+				B2E378D149C19DDB878CE78D /* LoanSheet.swift in Sources */,
+				399019850A2542AB84033FA0 /* NameDialog.swift in Sources */,
+				F0C3762890AAABADA03BD0B5 /* PayInstallmentDialog.swift in Sources */,
+				603FE8C01BB6BC13D1908BCF /* PinSetupDialog.swift in Sources */,
+				965F857559A35F18C9988F88 /* QuickAddSheet.swift in Sources */,
+				85E23EF58D62A88105617C95 /* LockScreenView.swift in Sources */,
+				B6544CF601D414BB86E68E14 /* RootShellView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B6F43314D0693B2B792DAE17 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BAF7AA311F87081DE633989E /* FinanceiOSTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AC56FEA34320AF0CEBFE18E6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 903CE8AE26E14F6E183EC44D /* FinanceiOS */;
+			targetProxy = 11809352A555BC659DD7F622 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		855D4B0C75ECD556474FD8F5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		4E74312DBBD620AE1CB5D771 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		13F9D9A86CE82C1857521A6B /* Unsigned */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Unsigned;
+		};
+		967DE5DAE8F9C3546488D3FD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FinanceiOS/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.financeweb.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		70A5F3AAC43D0790B57ED51A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FinanceiOS/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.financeweb.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		89C185F87E20B33EDF626189 /* Unsigned */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FinanceiOS/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.financeweb.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Unsigned;
+		};
+		7A6254D73776E919A898BF59 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.financeweb.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FinanceiOS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FinanceiOS";
+			};
+			name = Debug;
+		};
+		7EB3E2C335E8159349623C2B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.financeweb.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FinanceiOS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FinanceiOS";
+			};
+			name = Release;
+		};
+		F6771231B2D5B09F39D6434D /* Unsigned */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.financeweb.ios.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FinanceiOS.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/FinanceiOS";
+			};
+			name = Unsigned;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3D29D9F3A882C4202964FB56 /* Build configuration list for PBXProject "FinanceiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				855D4B0C75ECD556474FD8F5 /* Debug */,
+				4E74312DBBD620AE1CB5D771 /* Release */,
+				13F9D9A86CE82C1857521A6B /* Unsigned */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		23746EFE221170E24101FE05 /* Build configuration list for PBXNativeTarget "FinanceiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				967DE5DAE8F9C3546488D3FD /* Debug */,
+				70A5F3AAC43D0790B57ED51A /* Release */,
+				89C185F87E20B33EDF626189 /* Unsigned */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D2BE3DDC22BFECC3C59645DA /* Build configuration list for PBXNativeTarget "FinanceiOSTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A6254D73776E919A898BF59 /* Debug */,
+				7EB3E2C335E8159349623C2B /* Release */,
+				F6771231B2D5B09F39D6434D /* Unsigned */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0236EAE1DDBC5B22A9F89AD5 /* Project object */;
+}
