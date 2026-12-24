@@ -27,7 +27,7 @@ public struct RootShellView: View {
                 }
             }
 
-            if store.navPath.isEmpty {
+            if store.navPath.isEmpty && !(store.selectedTab == .home && store.arch.usesCustomNav) {
                 VStack {
                     Spacer(minLength: 0)
                     BottomNavBarView(
@@ -192,15 +192,21 @@ public struct RootShellView: View {
     @ViewBuilder
     private func sheetView(for sheet: ActiveSheet) -> some View {
         switch sheet {
-        case .addTransaction(let initialMode, let editing):
+        case .addTransaction(let initialMode, let editing, let pendingQueue):
             let kind: TxKind = editing?.kind ?? (initialMode == 1 ? .income : .expense)
-            QuickAddSheet(initialKind: kind, editing: editing)
+            QuickAddSheet(initialKind: kind, editing: editing, pendingQueue: pendingQueue)
         case .assetForm(let editing):
             AssetSheet(editing: editing)
+        case .assetConvert(let asset):
+            AssetConvertSheet(asset: asset)
         case .debtForm(let editing):
             DebtSheet(editing: editing, defaultDirection: store.debtTab)
         case .loanForm(let editing):
             LoanSheet(editing: editing)
+        case .styleSheet:
+            QuickStyleSheet()
+        case .smsCapture:
+            SmsCaptureSheet()
         case .pinSetup:
             EmptyView()
         }
@@ -250,6 +256,11 @@ public struct RootShellView: View {
                     case .settleDebt(let debt):
                         DebtSettleDialog(
                             debt: debt,
+                            onDismiss: { store.activeDialog = nil }
+                        )
+                    case .bucketCap(let index):
+                        BucketCapDialog(
+                            index: index,
                             onDismiss: { store.activeDialog = nil }
                         )
                     }

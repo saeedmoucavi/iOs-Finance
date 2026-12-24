@@ -156,7 +156,7 @@ public struct AssetsView: View {
         let decimals = (change != 0 && abs(change) < 10) ? 2 : 1
         let pctStr = store.pct(abs(change), fractionDigits: decimals)
         let arrow = isUp ? "▲" : "▼"
-        let isLightHero = (skin == .glassSnow || skin == .brutal || skin == .soft)
+        let isLightHero = (!skin.isDark && skin != .light)
         let fg: Color = isLightHero
             ? (isUp ? p.positive : p.negative)
             : (isUp ? Color(hex: "#4FCBA4") : Color(hex: "#F08A7E"))
@@ -255,7 +255,7 @@ public struct AssetsView: View {
             }
             .buttonStyle(.plain)
 
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 Button {
                     Haptics.light()
                     store.presentAdjustAsset(asset, sign: 1)
@@ -263,6 +263,8 @@ public struct AssetsView: View {
                     HStack(spacing: 4) {
                         AppIconView(name: "plus", size: 13, strokeWidth: 1.9)
                         Text(store.t(meta != nil ? "buy" : "deposit"))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -275,10 +277,29 @@ public struct AssetsView: View {
                     HStack(spacing: 4) {
                         AppIconView(name: "minus", size: 13, strokeWidth: 1.9)
                         Text(store.t(meta != nil ? "sell" : "withdraw"))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                     }
                     .frame(maxWidth: .infinity)
                 }
                 .financeMiniButton(skin: skin)
+
+                let canConvert = (meta != nil ? asset.quantity > 0 : asset.amount > 0)
+                Button {
+                    Haptics.light()
+                    store.presentConvertAsset(asset)
+                } label: {
+                    HStack(spacing: 4) {
+                        AppIconView(name: "swap", size: 13, strokeWidth: 1.9)
+                        Text(store.t("convert_btn"))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .financeMiniButton(skin: skin)
+                .disabled(!canConvert)
+                .opacity(canConvert ? 1.0 : 0.45)
             }
         }
         .financeCard(skin: skin, padding: 14)

@@ -62,6 +62,12 @@ public struct ReportsView: View {
                                 palette: p
                             )
                             flowLegendRow(
+                                color: FlowColors.savingsWithdrawal,
+                                label: store.t("savings_withdrawal"),
+                                amount: totals.savingsWithdrawal,
+                                palette: p
+                            )
+                            flowLegendRow(
                                 color: FlowColors.expense,
                                 label: store.t("expenses"),
                                 amount: totals.expense,
@@ -102,15 +108,16 @@ public struct ReportsView: View {
                         DonutChartView(
                             values: [
                                 Double(max(0, totals.income)),
+                                Double(max(0, totals.savingsWithdrawal)),
                                 Double(max(0, totals.expense)),
                                 Double(max(0, totals.totalInstallments))
                             ],
-                            colors: [FlowColors.income, FlowColors.expense, FlowColors.installments],
+                            colors: [FlowColors.income, FlowColors.savingsWithdrawal, FlowColors.expense, FlowColors.installments],
                             size: 96,
                             strokeWidth: 12,
                             trackColor: p.track
                         )
-                        .id("donut-\(report.label)-\(totals.income)-\(totals.expense)-\(totals.totalInstallments)")
+                        .id("donut-\(report.label)-\(totals.income)-\(totals.savingsWithdrawal)-\(totals.expense)-\(totals.totalInstallments)")
                     }
                     .financeCard(skin: skin, padding: 16)
                     .staggeredAppear(index: 0)

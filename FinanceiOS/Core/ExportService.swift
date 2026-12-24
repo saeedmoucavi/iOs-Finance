@@ -230,6 +230,7 @@ public final class ExportService: Sendable {
         s1.row([])
         s1.row([.text(tr("item")), .text(tr("amount"))], style: 1)
         s1.row([.text(tr("income")), .int(disp(r.totals.income))])
+        s1.row([.text(tr("savings_withdrawal")), .int(disp(r.totals.savingsWithdrawal))])
         s1.row([.text(tr("expenses")), .int(disp(r.totals.expense))])
         s1.row([.text(tr("installments_paid")), .int(disp(r.totals.paidInstallments))])
         s1.row([.text(tr("installments_due")), .int(disp(r.totals.dueInstallments))])
@@ -270,6 +271,16 @@ public final class ExportService: Sendable {
                 .text(tx.accountDisplayName(lang: lang)),
                 .int(disp(tx.amount)),
                 .text(tx.note)
+            ])
+        }
+        for sw in r.savingsWithdrawals {
+            s3.row([
+                .text(asciiJalaliDate(sw.date)),
+                .text(tr("savings_withdrawal")),
+                .text(tr("savings_withdrawal")),
+                .text(sw.accountDisplayName(lang: lang)),
+                .int(disp(sw.amount)),
+                .text(sw.note)
             ])
         }
         sheets.append(s3)
@@ -467,6 +478,7 @@ public final class ExportService: Sendable {
         }
         let kv: [(String, Int64)] = [
             (tr("income"), r.totals.income),
+            (tr("savings_withdrawal"), r.totals.savingsWithdrawal),
             (tr("expenses"), r.totals.expense),
             (tr("installments_paid"), r.totals.paidInstallments),
             (tr("installments_due"), r.totals.dueInstallments),
@@ -509,7 +521,7 @@ public final class ExportService: Sendable {
             body += "</table>"
         }
 
-        if !r.transactions.isEmpty {
+        if !r.transactions.isEmpty || !r.savingsWithdrawals.isEmpty {
             body += """
             <h3>\(Self.htmlEscape(tr("x_transactions")))</h3>
             <table>
@@ -531,6 +543,18 @@ public final class ExportService: Sendable {
                   <td>\(Self.htmlEscape(tx.accountDisplayName(lang: lang)))</td>
                   <td>\(Self.htmlEscape(money(tx.amount)))</td>
                   <td>\(Self.htmlEscape(tx.note))</td>
+                </tr>
+                """
+            }
+            for sw in r.savingsWithdrawals {
+                body += """
+                <tr>
+                  <td>\(Self.htmlEscape(Formatters.formatDateShort(sw.date, lang: lang, faDigits: faDigits)))</td>
+                  <td>\(Self.htmlEscape(tr("savings_withdrawal")))</td>
+                  <td>\(Self.htmlEscape(tr("savings_withdrawal")))</td>
+                  <td>\(Self.htmlEscape(sw.accountDisplayName(lang: lang)))</td>
+                  <td>\(Self.htmlEscape(money(sw.amount)))</td>
+                  <td>\(Self.htmlEscape(sw.note))</td>
                 </tr>
                 """
             }

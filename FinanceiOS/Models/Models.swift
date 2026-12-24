@@ -4,6 +4,15 @@ import SwiftUI
 // MARK: - Appearance & Preferences Enums
 
 public enum AppSkin: String, CaseIterable, Identifiable, Codable, Hashable, Sendable {
+    case crystalGraphiteSteel = "crystal-graphite-steel"
+    case crystalNordicSlate = "crystal-nordic-slate"
+    case crystalMonochromePlatinum = "crystal-monochrome-platinum"
+    case crystalIOS26Pure = "crystal-ios26-pure"
+    case crystalDiamondDaylight = "crystal-diamond-daylight"
+    case crystalEmeraldLagoon = "crystal-emerald-lagoon"
+    case crystalAuroraPrism = "crystal-aurora-prism"
+    case crystalSapphireDepth = "crystal-sapphire-depth"
+    case crystalArcticIce = "crystal-arctic-ice"
     case light = "light"
     case dark = "dark"
     case glassNight = "glass-night"
@@ -14,12 +23,85 @@ public enum AppSkin: String, CaseIterable, Identifiable, Codable, Hashable, Send
 
     public var id: String { rawValue }
 
+    private static let legacyAliases: [String: AppSkin] = [
+        "bento-graphite-steel": .crystalGraphiteSteel,
+        "bento-nordic-slate": .crystalNordicSlate,
+        "bento-monochrome-platinum": .crystalMonochromePlatinum
+    ]
+
     /// Resolves a stored preference string ("auto" or a skin rawValue) using the current system color scheme.
     public static func resolve(saved: String?, systemIsDark: Bool) -> AppSkin {
-        if let saved, let skin = AppSkin(rawValue: saved) {
-            return skin
+        if let saved {
+            if let aliased = legacyAliases[saved] { return aliased }
+            if let skin = AppSkin(rawValue: saved) { return skin }
         }
-        return systemIsDark ? .dark : .light
+        return systemIsDark ? .crystalGraphiteSteel : .crystalIOS26Pure
+    }
+}
+
+public enum GlassClarity: String, CaseIterable, Identifiable, Codable, Hashable, Sendable {
+    case ultra = "ultra"
+    case silky = "silky"
+    case reduced = "reduced"
+
+    public var id: String { rawValue }
+}
+
+public enum AppArch: String, CaseIterable, Identifiable, Codable, Hashable, Sendable {
+    case classic = "classic"
+    case appleWalletStack = "arch-apple-wallet-stack"
+    case chronicleStream = "arch-chronicle-stream"
+    case activityRings = "arch-activity-rings"
+    case treemapMosaic = "arch-treemap-mosaic"
+    case bentoLaunchpad = "arch-bento-launchpad"
+    case envelopeBuckets = "arch-envelope-buckets"
+    case pulseComparator = "arch-pulse-comparator"
+
+    public var id: String { rawValue }
+
+    public var code: String {
+        switch self {
+        case .classic: return ""
+        case .appleWalletStack: return "#33"
+        case .chronicleStream: return "#39"
+        case .activityRings: return "#41"
+        case .treemapMosaic: return "#44"
+        case .bentoLaunchpad: return "#45"
+        case .envelopeBuckets: return "#49"
+        case .pulseComparator: return "#52"
+        }
+    }
+
+    public var iconName: String {
+        switch self {
+        case .classic: return "home"
+        case .appleWalletStack: return "wallet"
+        case .chronicleStream: return "list"
+        case .activityRings: return "chart"
+        case .treemapMosaic: return "other"
+        case .bentoLaunchpad: return "layers"
+        case .envelopeBuckets: return "safe"
+        case .pulseComparator: return "up"
+        }
+    }
+
+    public var usesCustomNav: Bool {
+        self == .appleWalletStack
+    }
+
+    public var titleKey: String {
+        self == .classic ? "arch_classic" : rawValue.replacingOccurrences(of: "-", with: "_")
+    }
+
+    public var subtitleKey: String {
+        "\(titleKey)_sub"
+    }
+
+    public static func resolve(saved: String?) -> AppArch {
+        if let saved, let arch = AppArch(rawValue: saved) {
+            return arch
+        }
+        return .bentoLaunchpad
     }
 }
 
@@ -300,13 +382,58 @@ public struct PaidInstallmentItem: Identifiable, Hashable, Codable, Sendable {
     }
 }
 
+public struct SavingsWithdrawal: Identifiable, Hashable, Codable, Sendable {
+    public let id: Int64
+    public let assetId: Int64?
+    public let date: String
+    public let amount: Int64
+    public let accountId: Int64?
+    public let note: String
+    public let createdAt: String
+    public let accountNameFa: String?
+    public let accountNameEn: String?
+    public let assetName: String?
+
+    public init(
+        id: Int64,
+        assetId: Int64?,
+        date: String,
+        amount: Int64,
+        accountId: Int64?,
+        note: String,
+        createdAt: String,
+        accountNameFa: String? = nil,
+        accountNameEn: String? = nil,
+        assetName: String? = nil
+    ) {
+        self.id = id
+        self.assetId = assetId
+        self.date = date
+        self.amount = amount
+        self.accountId = accountId
+        self.note = note
+        self.createdAt = createdAt
+        self.accountNameFa = accountNameFa
+        self.accountNameEn = accountNameEn
+        self.assetName = assetName
+    }
+
+    public func accountDisplayName(lang: AppLanguage) -> String {
+        let fa = accountNameFa ?? ""
+        let en = accountNameEn ?? ""
+        return (lang == .fa || en.isEmpty) ? fa : en
+    }
+}
+
 public enum TransactionFeedItem: Identifiable, Hashable, Sendable {
     case tx(Transaction)
+    case savingsWithdrawal(SavingsWithdrawal)
     case installment(PaidInstallmentItem)
 
     public var id: String {
         switch self {
         case .tx(let x): return "t\(x.id)"
+        case .savingsWithdrawal(let s): return "s\(s.id)"
         case .installment(let i): return "i\(i.id)"
         }
     }
@@ -314,6 +441,7 @@ public enum TransactionFeedItem: Identifiable, Hashable, Sendable {
     public var date: String {
         switch self {
         case .tx(let x): return x.date
+        case .savingsWithdrawal(let s): return s.date
         case .installment(let i): return i.paidDate
         }
     }
@@ -646,37 +774,47 @@ public struct PriceHistoryPoint: Hashable, Codable, Sendable {
 
 public struct PeriodTotals: Hashable, Codable, Sendable {
     public let income: Int64
+    public let savingsWithdrawal: Int64
     public let expense: Int64
     public let installments: Int64
 
-    public var net: Int64 { income - expense - installments }
+    public var net: Int64 { income + savingsWithdrawal - expense - installments }
 
-    public init(income: Int64, expense: Int64, installments: Int64) {
+    public init(income: Int64, savingsWithdrawal: Int64 = 0, expense: Int64, installments: Int64) {
         self.income = income
+        self.savingsWithdrawal = savingsWithdrawal
         self.expense = expense
         self.installments = installments
     }
 
-    public static let zero = PeriodTotals(income: 0, expense: 0, installments: 0)
+    public static let zero = PeriodTotals(income: 0, savingsWithdrawal: 0, expense: 0, installments: 0)
 }
 
 public struct ReportTotals: Hashable, Codable, Sendable {
     public let income: Int64
+    public let savingsWithdrawal: Int64
     public let expense: Int64
     public let paidInstallments: Int64
     public let dueInstallments: Int64
 
     public var totalInstallments: Int64 { paidInstallments + dueInstallments }
-    public var net: Int64 { income - expense - totalInstallments }
+    public var net: Int64 { income + savingsWithdrawal - expense - totalInstallments }
 
-    public init(income: Int64, expense: Int64, paidInstallments: Int64, dueInstallments: Int64) {
+    public init(
+        income: Int64,
+        savingsWithdrawal: Int64 = 0,
+        expense: Int64,
+        paidInstallments: Int64,
+        dueInstallments: Int64
+    ) {
         self.income = income
+        self.savingsWithdrawal = savingsWithdrawal
         self.expense = expense
         self.paidInstallments = paidInstallments
         self.dueInstallments = dueInstallments
     }
 
-    public static let zero = ReportTotals(income: 0, expense: 0, paidInstallments: 0, dueInstallments: 0)
+    public static let zero = ReportTotals(income: 0, savingsWithdrawal: 0, expense: 0, paidInstallments: 0, dueInstallments: 0)
 }
 
 public struct LoanTotals: Hashable, Codable, Sendable {
@@ -848,6 +986,7 @@ public struct ReportBundle: Hashable, Sendable {
     public let expenseCategories: [CategorySlice]
     public let incomeCategories: [CategorySlice]
     public let transactions: [Transaction]
+    public let savingsWithdrawals: [SavingsWithdrawal]
     public let dueInstallments: [Installment]
     public let loans: [Loan]
 
@@ -860,6 +999,7 @@ public struct ReportBundle: Hashable, Sendable {
         expenseCategories: [CategorySlice],
         incomeCategories: [CategorySlice],
         transactions: [Transaction],
+        savingsWithdrawals: [SavingsWithdrawal] = [],
         dueInstallments: [Installment],
         loans: [Loan]
     ) {
@@ -871,6 +1011,7 @@ public struct ReportBundle: Hashable, Sendable {
         self.expenseCategories = expenseCategories
         self.incomeCategories = incomeCategories
         self.transactions = transactions
+        self.savingsWithdrawals = savingsWithdrawals
         self.dueInstallments = dueInstallments
         self.loans = loans
     }
@@ -885,6 +1026,10 @@ public struct AppSettings: Hashable, Codable, Sendable {
     public var animations: Bool
     public var themePreference: String
     public var skin: AppSkin
+    public var arch: AppArch
+    public var clarity: GlassClarity
+    public var smsEnabled: Bool
+    public var smsUnit: CurrencyUnit
     public var biometricLockEnabled: Bool
     public var notificationsEnabled: Bool
     public var lastBackupTimestamp: TimeInterval
@@ -896,8 +1041,12 @@ public struct AppSettings: Hashable, Codable, Sendable {
         reminderDays: Int = 3,
         reminderOnStart: Bool = true,
         animations: Bool = true,
-        themePreference: String = "auto",
-        skin: AppSkin = .light,
+        themePreference: String = AppSkin.crystalGraphiteSteel.rawValue,
+        skin: AppSkin = .crystalGraphiteSteel,
+        arch: AppArch = .bentoLaunchpad,
+        clarity: GlassClarity = .ultra,
+        smsEnabled: Bool = false,
+        smsUnit: CurrencyUnit = .rial,
         biometricLockEnabled: Bool = false,
         notificationsEnabled: Bool = false,
         lastBackupTimestamp: TimeInterval = 0
@@ -910,6 +1059,10 @@ public struct AppSettings: Hashable, Codable, Sendable {
         self.animations = animations
         self.themePreference = themePreference
         self.skin = skin
+        self.arch = arch
+        self.clarity = clarity
+        self.smsEnabled = smsEnabled
+        self.smsUnit = smsUnit
         self.biometricLockEnabled = biometricLockEnabled
         self.notificationsEnabled = notificationsEnabled
         self.lastBackupTimestamp = lastBackupTimestamp

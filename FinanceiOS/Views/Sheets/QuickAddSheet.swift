@@ -260,6 +260,7 @@ internal struct FinanceDatePickerOverlay: View {
 public struct QuickAddSheet: View {
     public let initialKind: TxKind
     public let editing: Transaction?
+    public let pendingQueue: Bool
 
     @EnvironmentObject private var store: AppStore
     @Environment(\.dismiss) private var dismiss
@@ -268,6 +269,7 @@ public struct QuickAddSheet: View {
     @State private var digits: String = ""
     @State private var selectedCategoryId: Int64?
     @State private var showAllCategories: Bool = false
+    @State private var isPendingSms: Bool = false
     @State private var selectedInstallment: Installment?
     @State private var selectedAccountId: Int64?
     @State private var dateISO: String
@@ -276,9 +278,10 @@ public struct QuickAddSheet: View {
     @State private var showDeleteConfirm: Bool = false
     @State private var didInit: Bool = false
 
-    public init(initialKind: TxKind = .expense, editing: Transaction? = nil) {
+    public init(initialKind: TxKind = .expense, editing: Transaction? = nil, pendingQueue: Bool = false) {
         self.initialKind = initialKind
         self.editing = editing
+        self.pendingQueue = pendingQueue
         let startMode: Int
         if let editing {
             startMode = editing.kind == .income ? 1 : 0
@@ -320,7 +323,20 @@ public struct QuickAddSheet: View {
     }
 
     private var canSave: Bool {
-        rawDisplayAmount > 0 && parsedToman > 0 && (mode != 2 || selectedInstallment != nil)
+        rawDisplayAmount > 0
+            && parsedToman > 0
+            && (mode != 2 || selectedInstallment != nil)
+            && (!isPendingSms || selectedCategoryId != nil)
+    }
+
+    private var headerTitle: String {
+        if isPendingSms {
+            let left = pendingQueue ? store.pendingSmsCount() : 0
+            return left > 1
+                ? "\(store.t("complete_sms_tx")) (\(store.num(left)))"
+                : store.t("complete_sms_tx")
+        }
+        return store.t(editing != nil ? "edit_tx" : "new_tx")
     }
 
     private var modeOptions: [(value: Int, label: String)] {
@@ -347,7 +363,7 @@ public struct QuickAddSheet: View {
 
             VStack(spacing: 0) {
                 FinanceSheetHeader(
-                    title: store.t(editing != nil ? "edit_tx" : "new_tx"),
+                    title: headerTitle,
                     skin: skin,
                     onClose: { dismiss() }
                 )
@@ -360,7 +376,11 @@ public struct QuickAddSheet: View {
                             skin: skin
                         ) { _ in
                             selectedInstallment = nil
-                            showAllCategories = false
+                            if !isPendingSms {
+                                showAllCategories = false
+                            } else {
+                                selectedCategoryId = nil
+                            }
                             syncCategorySelection()
                         }
 
@@ -499,7 +519,10 @@ public struct QuickAddSheet: View {
             if let editing {
                 let disp = store.unit.toDisplay(editing.amount)
                 digits = disp > 0 ? String(disp) : ""
-                selectedCategoryId = editing.categoryId
+                let pending = editing.kind == .expense && editing.categoryId == nil && store.isPendingSmsTx(id: editing.id)
+                isPendingSms = pending
+                showAllCategories = pending
+                selectedCategoryId = pending ? nil : editing.categoryId
                 selectedAccountId = editing.accountId
             } else {
                 selectedAccountId = store.accounts().first?.id
@@ -513,6 +536,11 @@ public struct QuickAddSheet: View {
                     store.deleteTransaction(id: editing.id)
                     Haptics.warning()
                     dismiss()
+                    if pendingQueue && store.pendingSmsCount() > 0 {
+                        DispatchQueue.main.async {
+                            store.openPendingSmsQueue()
+                        }
+                    }
                 }
             }
         }
@@ -520,12 +548,16 @@ public struct QuickAddSheet: View {
 
     @ViewBuilder
     private func categoriesSection(skin: AppSkin) -> some View {
+        let p = skin.palette
         let cats = store.sortedCategoriesForQuickAdd(kind: activeKind)
-        let effectiveCatId = cats.contains(where: { $0.id == selectedCategoryId })
-            ? selectedCategoryId
-            : cats.first?.id
+        let effectiveCatId: Int64? = {
+            if isPendingSms {
+                return cats.contains(where: { $0.id == selectedCategoryId }) ? selectedCategoryId : nil
+            }
+            return cats.contains(where: { $0.id == selectedCategoryId }) ? selectedCategoryId : cats.first?.id
+        }()
         let shown: [Category] = {
-            var base = showAllCategories ? cats : Array(cats.prefix(3))
+            var base = (showAllCategories || isPendingSms) ? cats : Array(cats.prefix(3))
             if let cid = effectiveCatId,
                !base.contains(where: { $0.id == cid }),
                let match = cats.first(where: { $0.id == cid }) {
@@ -534,52 +566,64 @@ public struct QuickAddSheet: View {
             return base
         }()
 
-        FlowChipLayout(spacing: 6, rowSpacing: 6) {
-            ForEach(shown) { cat in
-                let isSelected = (cat.id == effectiveCatId)
-                Button {
-                    Haptics.selection()
-                    selectedCategoryId = cat.id
-                    withAnimation(.easeOut(duration: 0.18)) {
-                        showAllCategories = false
-                    }
-                } label: {
-                    HStack(spacing: 6) {
-                        AppIconView(
-                            name: AppIcons.forCategory(nameFa: cat.nameFa, nameEn: cat.nameEn, kind: cat.kind),
-                            size: 14,
-                            strokeWidth: 1.8
-                        )
-                        Text(cat.displayName(lang: store.lang))
-                            .lineLimit(1)
-                    }
-                    .financeChip(skin: skin, selected: isSelected)
-                }
-                .buttonStyle(.plain)
+        VStack(alignment: .leading, spacing: 8) {
+            if isPendingSms {
+                Text(store.t("pick_category_hint"))
+                    .font(.vazir(12, weight: .semibold))
+                    .foregroundColor(p.gold)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
             }
 
-            if cats.count > 3 {
-                Button {
-                    Haptics.light()
-                    withAnimation(.easeOut(duration: 0.2)) {
-                        showAllCategories.toggle()
+            FlowChipLayout(spacing: 6, rowSpacing: 6) {
+                ForEach(shown) { cat in
+                    let isSelected = (cat.id == effectiveCatId)
+                    Button {
+                        Haptics.selection()
+                        selectedCategoryId = cat.id
+                        if !isPendingSms {
+                            withAnimation(.easeOut(duration: 0.18)) {
+                                showAllCategories = false
+                            }
+                        }
+                    } label: {
+                        HStack(spacing: 6) {
+                            AppIconView(
+                                name: AppIcons.forCategory(nameFa: cat.nameFa, nameEn: cat.nameEn, kind: cat.kind),
+                                size: 14,
+                                strokeWidth: 1.8
+                            )
+                            Text(cat.displayName(lang: store.lang))
+                                .lineLimit(1)
+                        }
+                        .financeChip(skin: skin, selected: isSelected)
                     }
-                } label: {
-                    HStack(spacing: 6) {
-                        AppIconView(
-                            name: showAllCategories ? "up" : "more",
-                            size: 14,
-                            strokeWidth: 1.8
-                        )
-                        Text(store.t(showAllCategories ? "fewer_cats" : "other_cats"))
-                            .lineLimit(1)
-                    }
-                    .financeChip(skin: skin, selected: false)
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
+
+                if !isPendingSms && cats.count > 3 {
+                    Button {
+                        Haptics.light()
+                        withAnimation(.easeOut(duration: 0.2)) {
+                            showAllCategories.toggle()
+                        }
+                    } label: {
+                        HStack(spacing: 6) {
+                            AppIconView(
+                                name: showAllCategories ? "up" : "more",
+                                size: 14,
+                                strokeWidth: 1.8
+                            )
+                            Text(store.t(showAllCategories ? "fewer_cats" : "other_cats"))
+                                .lineLimit(1)
+                        }
+                        .financeChip(skin: skin, selected: false)
+                    }
+                    .buttonStyle(.plain)
+                }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     @ViewBuilder
@@ -647,7 +691,7 @@ public struct QuickAddSheet: View {
     }
 
     private func syncCategorySelection() {
-        guard mode != 2 else { return }
+        guard mode != 2, !isPendingSms else { return }
         let cats = store.sortedCategoriesForQuickAdd(kind: activeKind)
         if !cats.contains(where: { $0.id == selectedCategoryId }) {
             selectedCategoryId = cats.first?.id
@@ -669,7 +713,7 @@ public struct QuickAddSheet: View {
             let cats = store.sortedCategoriesForQuickAdd(kind: activeKind)
             let resolvedCatId = cats.contains(where: { $0.id == selectedCategoryId })
                 ? selectedCategoryId
-                : cats.first?.id
+                : (isPendingSms ? nil : cats.first?.id)
             store.saveTransaction(
                 editingId: editing?.id,
                 kind: activeKind,
@@ -682,5 +726,10 @@ public struct QuickAddSheet: View {
         }
         Haptics.success()
         dismiss()
+        if pendingQueue && store.pendingSmsCount() > 0 {
+            DispatchQueue.main.async {
+                store.openPendingSmsQueue()
+            }
+        }
     }
 }

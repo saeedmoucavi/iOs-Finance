@@ -16,13 +16,16 @@
 		1825AF9D4C312E293BBC2CDF /* LoanPlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 716E6B0CD6438959879F0C42 /* LoanPlanView.swift */; };
 		1C4EDA9ED0D3D1EB7CD00C48 /* FinanceiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 455E525CC9325AE27A0B8F89 /* FinanceiOSApp.swift */; };
 		2AC9FC151352FC2ECEC49617 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7776A1D4175B9020CFEA0A6A /* Models.swift */; };
+		322AD2E1F704092F159BC6E8 /* HomeArchitecturesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB1D052A8A4D2A567C06FAD3 /* HomeArchitecturesView.swift */; };
 		399019850A2542AB84033FA0 /* NameDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F27A8FD36BCDF2073C42CEA /* NameDialog.swift */; };
 		3BB1D1649CA5289F6C7D8BD4 /* CardStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1D5BD59D58DF98FDCBDFF12 /* CardStyles.swift */; };
 		409D20B041213A66534A28A4 /* Charts.swift in Sources */ = {isa = PBXBuildFile; fileRef = F83348FBADED9426A3C77CBA /* Charts.swift */; };
 		45E4D52AE1C3D1DA96B3AA32 /* AssetAdjustDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B66833D9D513536834480BB /* AssetAdjustDialog.swift */; };
+		45FA076BB9775E88CE053487 /* AssetConvertSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D2ADAEA3AE7846AC04DBD99 /* AssetConvertSheet.swift */; };
 		489DE15695F5DFB187AF17D3 /* JalaliCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9B58E28C2CB34FDDE5A9957 /* JalaliCalendar.swift */; };
 		4A7DE566144E45FD27FC2E27 /* ThemePalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 260BF032BC57606052AD957E /* ThemePalette.swift */; };
 		4E71FC682643507C6561EB70 /* DebtSettleDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB5CD5D041E55B512BF54DB2 /* DebtSettleDialog.swift */; };
+		52D3022CEAEBD72CFD1F3C87 /* SmsCaptureSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13D0D10365E39511437575C9 /* SmsCaptureSheet.swift */; };
 		53ECF0DBE13BD1A33DED3721 /* AppIcons.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47DA76D97EA6B198578BC2D1 /* AppIcons.swift */; };
 		603FE8C01BB6BC13D1908BCF /* PinSetupDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9B439DCA1A68FB75D2BCEB4 /* PinSetupDialog.swift */; };
 		7D9DE989C45B4737E6AD4810 /* SecurityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBB2941BA2F7210DC8506A52 /* SecurityService.swift */; };
@@ -45,6 +48,7 @@
 		C3C882A815CA694D80B92929 /* Formatters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 178015CF9DF687CE5A4DA3B9 /* Formatters.swift */; };
 		C88B380329906EA7064F2606 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC976A6DFA9B6247CCCF94A2 /* HomeView.swift */; };
 		CAC59539862855C3990423E7 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D43AA1EF20D3A09D39E426A /* AppStore.swift */; };
+		D51CFE9992CF1B6F7BAD1289 /* BankSmsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04FE70A211AFC3E1FB6EF2B4 /* BankSmsService.swift */; };
 		E3613BFACD776F5C8FEB2FEB /* Strings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E44D7DC19AE77D5CF5B4E29 /* Strings.swift */; };
 		E55C29962452B9257DEFE781 /* AssetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC1DCA885253E181B74AF428 /* AssetsView.swift */; };
 		EC08751DF9CE4197899B29F4 /* DebtSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D1709CC1F758763F751C631 /* DebtSheet.swift */; };
@@ -52,6 +56,7 @@
 		F0C3762890AAABADA03BD0B5 /* PayInstallmentDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = D56D4574BA0EEA9D9AF2FDAD /* PayInstallmentDialog.swift */; };
 		F6E4EC44C94C371D2697CD2B /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 9788504A87C1FB2EFBBE6FA6 /* libsqlite3.tbd */; };
 		F825BC948CFB010761FEAF23 /* TransactionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B861EA4D3F8EE8338F3135A8 /* TransactionsView.swift */; };
+		FA0BF68522C420CE7ED900A8 /* BankSmsIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D383A4E4333B955EB8C7A4CF /* BankSmsIntents.swift */; };
 		FFFECA07159651DC49DD67F4 /* LoansView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CC4698921E898E2460A7017 /* LoansView.swift */; };
 /* End PBXBuildFile section */
 
@@ -69,8 +74,10 @@
 		1FFCA3DA5F4F02F25DDF17C5 /* FinanceiOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FinanceiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B191435A6ECAA778323F3D0F /* FinanceiOSTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FinanceiOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		9788504A87C1FB2EFBBE6FA6 /* libsqlite3.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libsqlite3.tbd; path = usr/lib/libsqlite3.tbd; sourceTree = SDKROOT; };
+		04FE70A211AFC3E1FB6EF2B4 /* BankSmsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankSmsService.swift; sourceTree = "<group>"; };
 		0B545E79587F8094856E3D06 /* Vazirmatn-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Vazirmatn-Medium.ttf"; sourceTree = "<group>"; };
 		0B9A3479B253193D6CB423D7 /* RootShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootShellView.swift; sourceTree = "<group>"; };
+		13D0D10365E39511437575C9 /* SmsCaptureSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmsCaptureSheet.swift; sourceTree = "<group>"; };
 		16F58D8D07F9A92BB467C615 /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
 		178015CF9DF687CE5A4DA3B9 /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatters.swift; sourceTree = "<group>"; };
 		260BF032BC57606052AD957E /* ThemePalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemePalette.swift; sourceTree = "<group>"; };
@@ -82,6 +89,7 @@
 		455E525CC9325AE27A0B8F89 /* FinanceiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinanceiOSApp.swift; sourceTree = "<group>"; };
 		47DA76D97EA6B198578BC2D1 /* AppIcons.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIcons.swift; sourceTree = "<group>"; };
 		5B66833D9D513536834480BB /* AssetAdjustDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetAdjustDialog.swift; sourceTree = "<group>"; };
+		5D2ADAEA3AE7846AC04DBD99 /* AssetConvertSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AssetConvertSheet.swift; sourceTree = "<group>"; };
 		60CF1D940CF9B3082C22CFC5 /* CategoryFilterDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryFilterDialog.swift; sourceTree = "<group>"; };
 		69872C9FC52BD3575FA776D2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		716E6B0CD6438959879F0C42 /* LoanPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoanPlanView.swift; sourceTree = "<group>"; };
@@ -102,8 +110,10 @@
 		B2BD55C42685D43D2FD5524E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		B861EA4D3F8EE8338F3135A8 /* TransactionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionsView.swift; sourceTree = "<group>"; };
 		B9B58E28C2CB34FDDE5A9957 /* JalaliCalendar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JalaliCalendar.swift; sourceTree = "<group>"; };
+		CB1D052A8A4D2A567C06FAD3 /* HomeArchitecturesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeArchitecturesView.swift; sourceTree = "<group>"; };
 		CB5CD5D041E55B512BF54DB2 /* DebtSettleDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebtSettleDialog.swift; sourceTree = "<group>"; };
 		D1D5BD59D58DF98FDCBDFF12 /* CardStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardStyles.swift; sourceTree = "<group>"; };
+		D383A4E4333B955EB8C7A4CF /* BankSmsIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankSmsIntents.swift; sourceTree = "<group>"; };
 		D56D4574BA0EEA9D9AF2FDAD /* PayInstallmentDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PayInstallmentDialog.swift; sourceTree = "<group>"; };
 		D9B439DCA1A68FB75D2BCEB4 /* PinSetupDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PinSetupDialog.swift; sourceTree = "<group>"; };
 		DA4EFE525811629B8ACC2F7D /* LockScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenView.swift; sourceTree = "<group>"; };
@@ -223,6 +233,8 @@
 			isa = PBXGroup;
 			children = (
 				8D43AA1EF20D3A09D39E426A /* AppStore.swift */,
+				D383A4E4333B955EB8C7A4CF /* BankSmsIntents.swift */,
+				04FE70A211AFC3E1FB6EF2B4 /* BankSmsService.swift */,
 				ACE897C23D62AC06260EC047 /* ExportService.swift */,
 				DC4A85D78BBE005725733A14 /* FinanceDB.swift */,
 				178015CF9DF687CE5A4DA3B9 /* Formatters.swift */,
@@ -262,6 +274,7 @@
 			isa = PBXGroup;
 			children = (
 				5B66833D9D513536834480BB /* AssetAdjustDialog.swift */,
+				5D2ADAEA3AE7846AC04DBD99 /* AssetConvertSheet.swift */,
 				827269DCBACC39A185D9FA04 /* AssetSheet.swift */,
 				60CF1D940CF9B3082C22CFC5 /* CategoryFilterDialog.swift */,
 				CB5CD5D041E55B512BF54DB2 /* DebtSettleDialog.swift */,
@@ -271,6 +284,7 @@
 				D56D4574BA0EEA9D9AF2FDAD /* PayInstallmentDialog.swift */,
 				D9B439DCA1A68FB75D2BCEB4 /* PinSetupDialog.swift */,
 				7FF79E8F16C0B3A54DCE7E62 /* QuickAddSheet.swift */,
+				13D0D10365E39511437575C9 /* SmsCaptureSheet.swift */,
 			);
 			path = Sheets;
 			sourceTree = "<group>";
@@ -280,6 +294,7 @@
 			children = (
 				DC1DCA885253E181B74AF428 /* AssetsView.swift */,
 				3EAF70510D44DB2ADE7AFF8E /* DebtsView.swift */,
+				CB1D052A8A4D2A567C06FAD3 /* HomeArchitecturesView.swift */,
 				DC976A6DFA9B6247CCCF94A2 /* HomeView.swift */,
 				3248BC2204139306A34DFBE3 /* ListsView.swift */,
 				716E6B0CD6438959879F0C42 /* LoanPlanView.swift */,
@@ -419,6 +434,8 @@
 				409D20B041213A66534A28A4 /* Charts.swift in Sources */,
 				0F026E602E93D871190E8C3E /* SharedControls.swift in Sources */,
 				CAC59539862855C3990423E7 /* AppStore.swift in Sources */,
+				FA0BF68522C420CE7ED900A8 /* BankSmsIntents.swift in Sources */,
+				D51CFE9992CF1B6F7BAD1289 /* BankSmsService.swift in Sources */,
 				8FCA3CCFE6EDC2A909D09F29 /* ExportService.swift in Sources */,
 				9931F8E409518229485959BE /* FinanceDB.swift in Sources */,
 				C3C882A815CA694D80B92929 /* Formatters.swift in Sources */,
@@ -432,6 +449,7 @@
 				ED6A891C8794AC620948D2E3 /* Typography.swift in Sources */,
 				E55C29962452B9257DEFE781 /* AssetsView.swift in Sources */,
 				A08AB73940356B716B38F0CF /* DebtsView.swift in Sources */,
+				322AD2E1F704092F159BC6E8 /* HomeArchitecturesView.swift in Sources */,
 				C88B380329906EA7064F2606 /* HomeView.swift in Sources */,
 				0FA76696BF34539956572780 /* ListsView.swift in Sources */,
 				1825AF9D4C312E293BBC2CDF /* LoanPlanView.swift in Sources */,
@@ -441,6 +459,7 @@
 				10F93F36E4AEAC5E98E5F186 /* SettingsView.swift in Sources */,
 				F825BC948CFB010761FEAF23 /* TransactionsView.swift in Sources */,
 				45E4D52AE1C3D1DA96B3AA32 /* AssetAdjustDialog.swift in Sources */,
+				45FA076BB9775E88CE053487 /* AssetConvertSheet.swift in Sources */,
 				8DA2FCC8314426628F0E8196 /* AssetSheet.swift in Sources */,
 				923E45666FA7BC9ED5DE4B96 /* CategoryFilterDialog.swift in Sources */,
 				4E71FC682643507C6561EB70 /* DebtSettleDialog.swift in Sources */,
@@ -450,6 +469,7 @@
 				F0C3762890AAABADA03BD0B5 /* PayInstallmentDialog.swift in Sources */,
 				603FE8C01BB6BC13D1908BCF /* PinSetupDialog.swift in Sources */,
 				965F857559A35F18C9988F88 /* QuickAddSheet.swift in Sources */,
+				52D3022CEAEBD72CFD1F3C87 /* SmsCaptureSheet.swift in Sources */,
 				85E23EF58D62A88105617C95 /* LockScreenView.swift in Sources */,
 				B6544CF601D414BB86E68E14 /* RootShellView.swift in Sources */,
 			);

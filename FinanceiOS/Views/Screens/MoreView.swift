@@ -79,6 +79,30 @@ public struct MoreView: View {
                         store.exportCalendarICS()
                     }
                     menuDivider(palette: p)
+                    menuAccessoryRow(
+                        icon: "phone",
+                        title: store.t("sms_capture"),
+                        subtitle: store.t("sms_capture_sub"),
+                        skin: skin,
+                        palette: p,
+                        action: { store.presentSmsCapture() }
+                    ) {
+                        let smsPending = store.pendingSmsCount()
+                        if smsPending > 0 {
+                            Text(store.num(smsPending))
+                                .font(.vazir(12, weight: .bold))
+                                .foregroundColor(p.gold)
+                                .padding(.vertical, 3)
+                                .padding(.horizontal, 9)
+                                .background(Capsule().fill(p.goldBg))
+                        } else {
+                            Text(store.t(store.smsEnabled ? "sms_on" : "sms_off"))
+                                .font(.vazir(12))
+                                .foregroundColor(p.textSecondary)
+                                .lineLimit(1)
+                        }
+                    }
+                    menuDivider(palette: p)
                     menuRow(
                         icon: "list",
                         title: store.t("lists"),
@@ -90,10 +114,10 @@ public struct MoreView: View {
                     }
                 }
 
-                // Menu Card 2: Appearance, Language & Currency, PIN, Biometrics, Daily Reminders
+                // Menu Card 2: Appearance, UI Architecture, Language & Currency, PIN, Biometrics, Daily Reminders
                 menuCard(skin: skin) {
                     menuAccessoryRow(
-                        icon: "moon",
+                        icon: "sparkles",
                         title: store.t("appearance"),
                         subtitle: store.t("appearance_sub"),
                         skin: skin,
@@ -101,9 +125,27 @@ public struct MoreView: View {
                         action: { store.push(.settings) }
                     ) {
                         Text(store.t(skin.titleKey))
-                            .font(.vazir(12))
+                            .font(.vazir(11.5))
                             .foregroundColor(p.textSecondary)
                             .lineLimit(1)
+                            .frame(maxWidth: 118, alignment: .trailing)
+                    }
+
+                    menuDivider(palette: p)
+
+                    menuAccessoryRow(
+                        icon: "layers",
+                        title: store.t("ui_arch"),
+                        subtitle: store.t("ui_arch_sub"),
+                        skin: skin,
+                        palette: p,
+                        action: { store.presentStyleSheet() }
+                    ) {
+                        Text(store.t(store.arch.titleKey))
+                            .font(.vazir(11.5))
+                            .foregroundColor(p.textSecondary)
+                            .lineLimit(1)
+                            .frame(maxWidth: 118, alignment: .trailing)
                     }
 
                     menuDivider(palette: p)

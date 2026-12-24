@@ -322,6 +322,17 @@ public struct FinanceIconShape: Shape {
             p.addArc(center: pt(12, 12), radius: 7 * s, startAngle: .degrees(0), endAngle: .degrees(315), clockwise: false)
             p.move(to: pt(19, 4.5)); p.addLine(to: pt(19, 8)); p.addLine(to: pt(15.5, 8))
 
+        case "layers":
+            p.move(to: pt(12, 3.5)); p.addLine(to: pt(3.5, 8)); p.addLine(to: pt(12, 12.5)); p.addLine(to: pt(20.5, 8)); p.closeSubpath()
+            p.move(to: pt(3.5, 12.2)); p.addLine(to: pt(12, 16.7)); p.addLine(to: pt(20.5, 12.2))
+            p.move(to: pt(3.5, 16.2)); p.addLine(to: pt(12, 20.7)); p.addLine(to: pt(20.5, 16.2))
+
+        case "sparkles":
+            p.move(to: pt(12, 3)); p.addLine(to: pt(13.9, 8.1)); p.addLine(to: pt(19, 10)); p.addLine(to: pt(13.9, 11.9))
+            p.addLine(to: pt(12, 17)); p.addLine(to: pt(10.1, 11.9)); p.addLine(to: pt(5, 10)); p.addLine(to: pt(10.1, 8.1)); p.closeSubpath()
+            p.move(to: pt(18.5, 16)); p.addLine(to: pt(19.4, 18.1)); p.addLine(to: pt(21.5, 19)); p.addLine(to: pt(19.4, 19.9))
+            p.addLine(to: pt(18.5, 22)); p.addLine(to: pt(17.6, 19.9)); p.addLine(to: pt(15.5, 19)); p.addLine(to: pt(17.6, 18.1)); p.closeSubpath()
+
         default: // "other" 2x2 grid
             p.addRect(rc(5, 5, 5.5, 5.5))
             p.addRect(rc(13.5, 5, 5.5, 5.5))

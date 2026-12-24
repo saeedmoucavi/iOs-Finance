@@ -7,6 +7,7 @@ public struct TransactionsView: View {
 
     @State private var showLocalCategoryFilter: Bool = false
     @State private var pendingDeleteTx: Transaction? = nil
+    @State private var pendingDeleteSw: SavingsWithdrawal? = nil
     @FocusState private var isSearchFocused: Bool
 
     public init(onOpenCategoryFilter: (() -> Void)? = nil) {
@@ -87,6 +88,8 @@ public struct TransactionsView: View {
 
                     monthSummaryRow(totals: feed.totals, skin: skin, palette: p)
 
+                    PendingSmsBannerView()
+
                     if feed.groups.isEmpty {
                         EmptyStateView(text: store.t("no_tx"), skin: skin)
                     } else {
@@ -134,6 +137,24 @@ public struct TransactionsView: View {
             }
             Button(store.t("cancel"), role: .cancel) {
                 pendingDeleteTx = nil
+            }
+        }
+        .alert(
+            store.t("delete_sw_q"),
+            isPresented: Binding(
+                get: { pendingDeleteSw != nil },
+                set: { if !$0 { pendingDeleteSw = nil } }
+            )
+        ) {
+            Button(store.t("delete"), role: .destructive) {
+                if let sw = pendingDeleteSw {
+                    Haptics.warning()
+                    store.deleteSavingsWithdrawal(id: sw.id)
+                }
+                pendingDeleteSw = nil
+            }
+            Button(store.t("cancel"), role: .cancel) {
+                pendingDeleteSw = nil
             }
         }
     }
@@ -234,6 +255,8 @@ public struct TransactionsView: View {
                     switch item {
                     case .tx(let tx):
                         txRow(tx, skin: skin, palette: p)
+                    case .savingsWithdrawal(let sw):
+                        savingsWithdrawalRow(sw, skin: skin, palette: p)
                     case .installment(let inst):
                         paidInstallmentRow(inst, skin: skin, palette: p)
                     }
@@ -247,15 +270,16 @@ public struct TransactionsView: View {
 
     private func txRow(_ tx: Transaction, skin: AppSkin, palette p: ThemePalette) -> some View {
         let isIncome = (tx.kind == .income)
-        let chipBg = isIncome ? p.positiveBg : p.negativeBg
-        let chipInk = isIncome ? p.positive : p.negative
-        let iconName = AppIcons.forCategory(
+        let isPendingSms = (tx.kind == .expense && tx.categoryId == nil && store.isPendingSmsTx(id: tx.id))
+        let chipBg = isPendingSms ? p.goldBg : (isIncome ? p.positiveBg : p.negativeBg)
+        let chipInk = isPendingSms ? p.gold : (isIncome ? p.positive : p.negative)
+        let iconName = isPendingSms ? "phone" : AppIcons.forCategory(
             nameFa: tx.categoryNameFa ?? "",
             nameEn: tx.categoryNameEn ?? "",
             kind: tx.kind
         )
         let catName = tx.categoryDisplayName(lang: store.lang)
-        let title = catName.isEmpty ? store.t("uncategorized") : catName
+        let title = isPendingSms ? store.t("sms_incomplete") : (catName.isEmpty ? store.t("uncategorized") : catName)
         let subParts = [tx.accountDisplayName(lang: store.lang), tx.note].filter { !$0.isEmpty }
         let subtitle = subParts.joined(separator: " · ")
         let signedAmount = isIncome ? tx.amount : -tx.amount
@@ -283,7 +307,7 @@ public struct TransactionsView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(title)
                             .font(.vazirRowTitle)
-                            .foregroundColor(p.text)
+                            .foregroundColor(isPendingSms ? p.gold : p.text)
                             .lineLimit(1)
 
                         if !subtitle.isEmpty {
@@ -299,6 +323,59 @@ public struct TransactionsView: View {
                         store.money(signedAmount, signed: true),
                         font: .vazir(13.5, weight: .bold),
                         color: isIncome ? p.positive : p.negative
+                    )
+                }
+                .padding(.vertical, 9)
+                .padding(.horizontal, 10)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
+    private func savingsWithdrawalRow(_ sw: SavingsWithdrawal, skin: AppSkin, palette p: ThemePalette) -> some View {
+        let subParts = [sw.accountDisplayName(lang: store.lang), sw.note].filter { !$0.isEmpty }
+        let subtitle = subParts.joined(separator: " · ")
+
+        return SwipeToDeleteRow(
+            skin: skin,
+            onDeleteRequest: {
+                pendingDeleteSw = sw
+            }
+        ) {
+            Button {
+                Haptics.light()
+                pendingDeleteSw = sw
+            } label: {
+                HStack(spacing: 10) {
+                    TintedIconBadge(
+                        icon: "swap",
+                        background: FlowColors.savingsWithdrawal.opacity(skin.isDark ? 0.22 : 0.16),
+                        tint: FlowColors.savingsWithdrawal,
+                        size: 36,
+                        iconSize: 16,
+                        skin: skin
+                    )
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(store.t("savings_withdrawal"))
+                            .font(.vazirRowTitle)
+                            .foregroundColor(p.text)
+                            .lineLimit(1)
+
+                        if !subtitle.isEmpty {
+                            Text(subtitle)
+                                .font(.vazirCaption)
+                                .foregroundColor(p.muted)
+                                .lineLimit(1)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                    BiDiNumberText(
+                        store.money(sw.amount, signed: true),
+                        font: .vazir(13.5, weight: .bold),
+                        color: FlowColors.savingsWithdrawal
                     )
                 }
                 .padding(.vertical, 9)

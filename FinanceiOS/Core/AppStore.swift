@@ -44,22 +44,31 @@ public struct LoanPlanSummary: Sendable {
 // MARK: - Modal Presentation Enums
 
 public enum ActiveSheet: Identifiable, Hashable {
-    case addTransaction(initialMode: Int, editing: Transaction?)
+    case addTransaction(initialMode: Int, editing: Transaction?, pendingQueue: Bool = false)
     case assetForm(editing: Asset?)
+    case assetConvert(Asset)
     case debtForm(editing: Debt?)
     case loanForm(editing: Loan?)
+    case styleSheet
+    case smsCapture
     case pinSetup
 
     public var id: String {
         switch self {
-        case .addTransaction(let mode, let tx):
-            return "add-\(mode)-\(tx?.id ?? -1)"
+        case .addTransaction(let mode, let tx, let queue):
+            return "add-\(mode)-\(tx?.id ?? -1)-\(queue ? 1 : 0)"
         case .assetForm(let a):
             return "asset-\(a?.id ?? -1)"
+        case .assetConvert(let a):
+            return "asset-convert-\(a.id)"
         case .debtForm(let d):
             return "debt-\(d?.id ?? -1)"
         case .loanForm(let l):
             return "loan-\(l?.id ?? -1)"
+        case .styleSheet:
+            return "style-sheet"
+        case .smsCapture:
+            return "sms-capture"
         case .pinSetup:
             return "pin-setup"
         }
@@ -70,12 +79,14 @@ public enum ActiveDialog: Identifiable, Hashable {
     case payInstallment(Installment)
     case adjustAsset(Asset, sign: Int)
     case settleDebt(Debt)
+    case bucketCap(index: Int)
 
     public var id: String {
         switch self {
         case .payInstallment(let i): return "pay-\(i.id)"
         case .adjustAsset(let a, let s): return "adj-\(a.id)-\(s)"
         case .settleDebt(let d): return "settle-\(d.id)"
+        case .bucketCap(let idx): return "bucket-cap-\(idx)"
         }
     }
 }
@@ -86,6 +97,10 @@ public enum ActiveDialog: Identifiable, Hashable {
 public final class AppStore: ObservableObject {
     private enum DefaultsKey {
         static let theme = "pfd_theme"
+        static let arch = "pfd_arch"
+        static let clarity = "pfd_clarity"
+        static let v8BentoMigrated = "pfd_v8_bento"
+        static let bucketCaps = "pfd_bucket_caps"
         static let bioEnabled = "pfd_bio_enabled"
         static let notificationsEnabled = "pfd_notifications_enabled"
         static let lastBackup = "pfd_last_backup"
@@ -123,6 +138,17 @@ public final class AppStore: ObservableObject {
     @Published public var showImportConfirmation: Bool = false
 
     // Screen Filter & UI State (mirrors FinanceWeb/js/ui/state.js)
+    @Published public var homeYear: Int
+    @Published public var homeMonth: Int
+    @Published public var homeHeroView: String = "tiles"
+    @Published public var archWalletFront: Int = 0
+    @Published public var archWalletTab: Int = 0
+    @Published public var archChrFilter: String = "all"
+    @Published public var archRingSel: Int = 0
+    @Published public var archMosaicMode: String = "expense"
+    @Published public var archMosaicSel: Int = 0
+    @Published public var archPulseSel: Int = 0
+
     @Published public var txFilter: Int = 0
     @Published public var txYear: Int
     @Published public var txMonth: Int
@@ -181,6 +207,8 @@ public final class AppStore: ObservableObject {
         self.defaults = defaults
 
         let today = JalaliCalendar.today()
+        self.homeYear = today.year
+        self.homeMonth = today.month
         self.txYear = today.year
         self.txMonth = today.month
         self.loanPlanYear = today.year
@@ -200,6 +228,10 @@ public final class AppStore: ObservableObject {
     public var unit: CurrencyUnit { settings.unit }
     public var faDigits: Bool { settings.faDigits }
     public var skin: AppSkin { settings.skin }
+    public var arch: AppArch { settings.arch }
+    public var clarity: GlassClarity { settings.clarity }
+    public var smsEnabled: Bool { settings.smsEnabled }
+    public var smsUnit: CurrencyUnit { settings.smsUnit }
     public var hasPIN: Bool { security.hasPIN }
     public var availableBiometry: BiometryKind { security.availableBiometry() }
 
@@ -310,6 +342,7 @@ public final class AppStore: ObservableObject {
                 activeDialog = nil
             }
             backgroundedAt = nil
+            bumpRevision()
             if assetsVisible && !isLocked {
                 startAutoRefresh()
             }
@@ -378,16 +411,57 @@ public final class AppStore: ObservableObject {
         }
     }
 
-    public func presentAddTransaction(mode: Int = 0, editing: Transaction? = nil) {
-        activeSheet = .addTransaction(initialMode: mode, editing: editing)
+    public func presentAddTransaction(mode: Int = 0, editing: Transaction? = nil, pendingQueue: Bool = false) {
+        activeSheet = .addTransaction(initialMode: mode, editing: editing, pendingQueue: pendingQueue)
     }
 
     public func presentAssetForm(editing: Asset? = nil) {
         activeSheet = .assetForm(editing: editing)
     }
 
+    public func presentConvertAsset(_ asset: Asset) {
+        let hasVal = asset.isMarket ? asset.quantity > 0 : asset.amount > 0
+        guard hasVal else { return }
+        activeSheet = .assetConvert(asset)
+    }
+
     public func presentAdjustAsset(_ asset: Asset, sign: Int) {
         activeDialog = .adjustAsset(asset, sign: sign)
+    }
+
+    public func presentStyleSheet() {
+        activeSheet = .styleSheet
+    }
+
+    public func presentSmsCapture() {
+        activeSheet = .smsCapture
+    }
+
+    public func presentBucketCapDialog(index: Int) {
+        activeDialog = .bucketCap(index: index)
+    }
+
+    public func openPendingSmsQueue() {
+        let pending = db.pendingSmsTransactions()
+        guard let first = pending.first else {
+            showToast(t("sms_none_pending"))
+            return
+        }
+        activeSheet = .addTransaction(initialMode: 0, editing: first, pendingQueue: true)
+    }
+
+    public func openCategoryInTransactions(categoryId: Int64?) {
+        txCategoryFilter = (categoryId != nil && categoryId! > 0) ? categoryId : nil
+        txFilter = 0
+        txYear = homeYear
+        txMonth = homeMonth
+        selectTab(.tx)
+    }
+
+    public func shiftHomeMonth(by delta: Int) {
+        let (y, m) = JalaliCalendar.addMonths(year: homeYear, month: homeMonth, delta: delta)
+        homeYear = y
+        homeMonth = m
     }
 
     public func presentDebtForm(editing: Debt? = nil) {
@@ -419,6 +493,11 @@ public final class AppStore: ObservableObject {
     // MARK: - Settings Persistence
 
     public func reloadSettings() {
+        if !defaults.bool(forKey: DefaultsKey.v8BentoMigrated) {
+            defaults.set(true, forKey: DefaultsKey.v8BentoMigrated)
+            defaults.set(AppSkin.crystalGraphiteSteel.rawValue, forKey: DefaultsKey.theme)
+            defaults.set(AppArch.bentoLaunchpad.rawValue, forKey: DefaultsKey.arch)
+        }
         let map = db.allSettings()
         let lang = AppLanguage(rawValue: map["lang"] ?? "fa") ?? .fa
         let unit = CurrencyUnit(rawValue: map["unit"] ?? "toman") ?? .toman
@@ -426,8 +505,12 @@ public final class AppStore: ObservableObject {
         let reminderDays = max(1, min(15, Int(map["reminder_days"] ?? "3") ?? 3))
         let reminderOnStart = (map["reminder_on_start"] ?? "1") == "1"
         let animations = (map["animations"] ?? "1") == "1"
-        let themePref = defaults.string(forKey: DefaultsKey.theme) ?? "auto"
+        let themePref = defaults.string(forKey: DefaultsKey.theme) ?? AppSkin.crystalGraphiteSteel.rawValue
         let resolvedSkin = AppSkin.resolve(saved: themePref, systemIsDark: systemIsDark)
+        let arch = AppArch.resolve(saved: defaults.string(forKey: DefaultsKey.arch))
+        let clarity = GlassClarity(rawValue: defaults.string(forKey: DefaultsKey.clarity) ?? "ultra") ?? .ultra
+        let smsEnabled = (map["sms_enabled"] ?? "0") == "1"
+        let smsUnit: CurrencyUnit = (map["sms_unit"] == "toman") ? .toman : .rial
         let bioEnabled = defaults.bool(forKey: DefaultsKey.bioEnabled)
         let notifEnabled = defaults.bool(forKey: DefaultsKey.notificationsEnabled)
         let lastBackup = defaults.double(forKey: DefaultsKey.lastBackup)
@@ -441,6 +524,10 @@ public final class AppStore: ObservableObject {
             animations: animations,
             themePreference: themePref,
             skin: resolvedSkin,
+            arch: arch,
+            clarity: clarity,
+            smsEnabled: smsEnabled,
+            smsUnit: smsUnit,
             biometricLockEnabled: bioEnabled,
             notificationsEnabled: notifEnabled,
             lastBackupTimestamp: lastBackup
@@ -451,6 +538,52 @@ public final class AppStore: ObservableObject {
         defaults.set(skin.rawValue, forKey: DefaultsKey.theme)
         settings.themePreference = skin.rawValue
         settings.skin = skin
+    }
+
+    public func setArch(_ arch: AppArch) {
+        defaults.set(arch.rawValue, forKey: DefaultsKey.arch)
+        settings.arch = arch
+        bumpRevision()
+    }
+
+    public func setClarity(_ clarity: GlassClarity) {
+        defaults.set(clarity.rawValue, forKey: DefaultsKey.clarity)
+        settings.clarity = clarity
+        bumpRevision()
+    }
+
+    public func setSmsEnabled(_ enabled: Bool) {
+        db.setSetting("sms_enabled", value: enabled ? "1" : "0")
+        settings.smsEnabled = enabled
+        bumpRevision()
+    }
+
+    public func setSmsUnit(_ unit: CurrencyUnit) {
+        db.setSetting("sms_unit", value: unit.rawValue)
+        settings.smsUnit = unit
+        bumpRevision()
+    }
+
+    public func bucketCaps() -> [Int: Int64] {
+        guard let dict = defaults.dictionary(forKey: DefaultsKey.bucketCaps) else { return [:] }
+        var out: [Int: Int64] = [:]
+        for (k, v) in dict {
+            if let idx = Int(k), let num = v as? NSNumber, num.int64Value > 0 {
+                out[idx] = num.int64Value
+            }
+        }
+        return out
+    }
+
+    public func setBucketCap(index: Int, toman: Int64) {
+        var dict = defaults.dictionary(forKey: DefaultsKey.bucketCaps) ?? [:]
+        if toman > 0 {
+            dict[String(index)] = NSNumber(value: toman)
+        } else {
+            dict.removeValue(forKey: String(index))
+        }
+        defaults.set(dict, forKey: DefaultsKey.bucketCaps)
+        bumpRevision()
     }
 
     public func setThemePreference(_ pref: String) {
@@ -536,14 +669,16 @@ public final class AppStore: ObservableObject {
 
     public func homeSummary() -> HomeSummary {
         let today = JalaliCalendar.today()
-        let (ms, me) = JalaliCalendar.monthRange(year: today.year, month: today.month)
-        let (_, prevMonth) = JalaliCalendar.addMonths(year: today.year, month: today.month, delta: -1)
-        let roll = db.rolloverBalance(year: today.year, month: today.month)
+        let y = homeYear
+        let m = homeMonth
+        let (ms, me) = JalaliCalendar.monthRange(year: y, month: m)
+        let (_, prevMonth) = JalaliCalendar.addMonths(year: y, month: m, delta: -1)
+        let roll = db.rolloverBalance(year: y, month: m)
         let deltaPct: Int? = (roll.previousExpense > 0 && roll.current.expense > 0)
             ? Int((Double(roll.current.expense - roll.previousExpense) * 100.0 / Double(roll.previousExpense)).rounded())
             : nil
         return HomeSummary(
-            today: today,
+            today: JalaliDate(year: y, month: m, day: today.day),
             balance: roll.balance,
             carry: roll.carry,
             totals: roll.current,
@@ -573,6 +708,10 @@ public final class AppStore: ObservableObject {
             categoryId: txCategoryFilter
         ).map { .tx($0) }
 
+        if txFilter == 0 && txCategoryFilter == nil {
+            entries.append(contentsOf: db.savingsWithdrawals(start: start, end: end).map { .savingsWithdrawal($0) })
+        }
+
         if txFilter != 2 && txCategoryFilter == nil {
             entries.append(contentsOf: db.paidInstallments(start: start, end: end).map { .installment($0) })
         }
@@ -585,12 +724,17 @@ public final class AppStore: ObservableObject {
         let q = txSearchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
         if !q.isEmpty {
             let ql = Formatters.toLatinDigits(q)
+            let swTitle = t("savings_withdrawal")
             entries = entries.filter { item in
                 switch item {
                 case .tx(let tx):
                     return tx.note.localizedCaseInsensitiveContains(q)
                         || tx.categoryDisplayName(lang: lang).localizedCaseInsensitiveContains(q)
                         || String(tx.amount).contains(ql)
+                case .savingsWithdrawal(let sw):
+                    return sw.note.localizedCaseInsensitiveContains(q)
+                        || swTitle.localizedCaseInsensitiveContains(q)
+                        || String(sw.amount).contains(ql)
                 case .installment(let inst):
                     return inst.lender.localizedCaseInsensitiveContains(q)
                 }
@@ -630,6 +774,10 @@ public final class AppStore: ObservableObject {
     public func assetsTotal() -> Int64 { db.assetsTotal() }
     public func marketPrices() -> [String: MarketPrice] { db.prices() }
     public func assetHistory(assetId: Int64) -> [AssetHistory] { db.assetHistory(assetId: assetId) }
+    public func savingsWithdrawals(start: String, end: String) -> [SavingsWithdrawal] { db.savingsWithdrawals(start: start, end: end) }
+    public func pendingSmsTransactions() -> [Transaction] { db.pendingSmsTransactions() }
+    public func pendingSmsCount() -> Int { db.pendingSmsCount() }
+    public func isPendingSmsTx(id: Int64) -> Bool { db.isPendingSmsTx(id: id) }
 
     public func assetValueSeries() -> AssetValueSeries {
         let idx = max(0, min(MarketService.periods.count - 1, assetsPeriodIndex))
@@ -976,6 +1124,62 @@ public final class AppStore: ObservableObject {
         db.deleteAsset(id: id)
         bumpRevision()
         showToast(t("deleted"))
+    }
+
+    public func convertAssetToAccount(
+        id: Int64,
+        delta: Double,
+        tomanAmount: Int64,
+        date: String,
+        accountId: Int64?,
+        assetNote: String,
+        txNote: String
+    ) {
+        guard delta > 0, tomanAmount > 0 else { return }
+        _ = db.convertAssetToAccount(
+            id: id,
+            delta: delta,
+            tomanAmount: tomanAmount,
+            date: date,
+            accountId: accountId,
+            assetNote: assetNote,
+            txNote: txNote
+        )
+        bumpRevision()
+        showToast(t("converted_toast", money(tomanAmount, withUnit: true)))
+    }
+
+    public func deleteSavingsWithdrawal(id: Int64) {
+        db.deleteSavingsWithdrawal(id: id)
+        bumpRevision()
+        showToast(t("deleted"))
+    }
+
+    @discardableResult
+    public func importSmsText(_ rawText: String, respectEnabledSetting: Bool = false) -> SmsImportResult {
+        let res = BankSmsService.importSmsText(rawText, into: db, respectEnabledSetting: respectEnabledSetting)
+        if res.added > 0 {
+            bumpRevision()
+        }
+        return res
+    }
+
+    public func handleIncomingURL(_ url: URL) {
+        if url.scheme?.lowercased() == BankSmsService.customURLScheme {
+            guard let smsPayload = BankSmsService.extractSmsPayload(from: url) else { return }
+            let res = importSmsText(smsPayload, respectEnabledSetting: true)
+            if res.disabled {
+                showToast(t("sms_disabled_toast"))
+            } else if res.added > 0 {
+                showToast(t("sms_added_toast", num(res.added)))
+            } else if res.duplicate > 0 {
+                showToast(t("sms_duplicate_toast"))
+            } else {
+                showToast(t("sms_unrecognized_toast"))
+            }
+            return
+        }
+        stageImport(from: url)
     }
 
     public func refreshMarket(showOfflineToast: Bool = false) async {

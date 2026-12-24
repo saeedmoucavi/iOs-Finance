@@ -56,7 +56,9 @@ public final class FinanceDB: @unchecked Sendable {
         ("reminder_on_start", "1"),
         ("theme", "light"),
         ("animations", "1"),
-        ("schema_version", "3")
+        ("schema_version", "3"),
+        ("sms_enabled", "0"),
+        ("sms_unit", "rial")
     ]
 
     private static let schemaSQL = """
@@ -89,12 +91,20 @@ public final class FinanceDB: @unchecked Sendable {
       change_pct REAL NOT NULL DEFAULT 0, updated_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS price_history (market_key TEXT NOT NULL, date TEXT NOT NULL, toman INTEGER NOT NULL,
       PRIMARY KEY (market_key, date));
+    CREATE TABLE IF NOT EXISTS savings_withdrawals (id INTEGER PRIMARY KEY AUTOINCREMENT,
+      asset_id INTEGER REFERENCES assets(id) ON DELETE SET NULL, date TEXT NOT NULL, amount INTEGER NOT NULL,
+      account_id INTEGER REFERENCES accounts(id) ON DELETE SET NULL, note TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS sms_imports (id INTEGER PRIMARY KEY AUTOINCREMENT,
+      tx_id INTEGER NOT NULL REFERENCES transactions(id) ON DELETE CASCADE,
+      hash TEXT NOT NULL UNIQUE, raw_text TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL);
     CREATE INDEX IF NOT EXISTS idx_tx_date ON transactions(date);
     CREATE INDEX IF NOT EXISTS idx_tx_kind ON transactions(kind, date);
     CREATE INDEX IF NOT EXISTS idx_inst_due ON installments(due_date);
     CREATE INDEX IF NOT EXISTS idx_inst_loan ON installments(loan_id, seq);
     CREATE INDEX IF NOT EXISTS idx_debt_dir ON debts(direction, archived);
     CREATE INDEX IF NOT EXISTS idx_hist_asset ON asset_history(asset_id, date);
+    CREATE INDEX IF NOT EXISTS idx_sw_date ON savings_withdrawals(date);
+    CREATE INDEX IF NOT EXISTS idx_sms_tx ON sms_imports(tx_id);
     """
 
     public let databaseURL: URL?
@@ -718,11 +728,82 @@ public final class FinanceDB: @unchecked Sendable {
         _ = try? run("DELETE FROM transactions WHERE id = ?", params: [.int(id)])
     }
 
+    // MARK: - Bank SMS Incomplete Transactions
+
+    /// Inserts a bank withdrawal parsed from SMS as an incomplete (uncategorized) expense transaction.
+    /// Returns the new transaction id, or `nil` if an entry with the same `hash` already exists.
+    @discardableResult
+    public func addIncompleteSmsTransaction(
+        date: String,
+        amount: Int64,
+        accountId: Int64?,
+        note: String,
+        hash: String,
+        rawText: String = ""
+    ) -> Int64? {
+        guard amount > 0 else { return nil }
+        return (try? inTransaction {
+            if !hash.isEmpty,
+               scalarInt64("SELECT COUNT(*) FROM sms_imports WHERE hash = ?", params: [.text(hash)]) > 0 {
+                return nil
+            }
+            let today = JalaliCalendar.todayISO()
+            let txId = try run(
+                "INSERT INTO transactions(kind, date, amount, category_id, account_id, note, created_at) VALUES(?,?,?,?,?,?,?)",
+                params: [
+                    .text("expense"),
+                    .text(date),
+                    .int(amount),
+                    .null,
+                    .optionalInt(accountId),
+                    .text(note),
+                    .text(today)
+                ]
+            )
+            _ = try run(
+                "INSERT INTO sms_imports(tx_id, hash, raw_text, created_at) VALUES(?,?,?,?)",
+                params: [.int(txId), .text(hash), .text(rawText), .text(today)]
+            )
+            return txId
+        }) ?? nil
+    }
+
+    public func pendingSmsTransactions() -> [Transaction] {
+        let sql = """
+        SELECT t.id, t.kind, t.date, t.amount, t.category_id, t.account_id, t.note, t.created_at,
+               c.name_fa, c.name_en, a.name_fa, a.name_en
+        FROM sms_imports s
+        JOIN transactions t ON t.id = s.tx_id
+        LEFT JOIN categories c ON c.id = t.category_id
+        LEFT JOIN accounts a ON a.id = t.account_id
+        WHERE t.category_id IS NULL
+        ORDER BY t.date DESC, t.id DESC
+        """
+        return query(sql, map: mapTransaction)
+    }
+
+    public func pendingSmsCount() -> Int {
+        Int(scalarInt64(
+            "SELECT COUNT(*) FROM sms_imports s JOIN transactions t ON t.id = s.tx_id WHERE t.category_id IS NULL"
+        ))
+    }
+
+    public func isPendingSmsTx(id: Int64) -> Bool {
+        scalarInt64(
+            "SELECT COUNT(*) FROM sms_imports s JOIN transactions t ON t.id = s.tx_id WHERE t.id = ? AND t.category_id IS NULL",
+            params: [.int(id)]
+        ) > 0
+    }
+
     // MARK: - Totals, Rollover & Reports
 
     public func totals(start: String, end: String) -> PeriodTotals {
         let income = scalarInt64(
             "SELECT COALESCE(SUM(amount), 0) FROM transactions WHERE kind='income' AND date BETWEEN ? AND ?",
+            params: [.text(start), .text(end)]
+        )
+        let savingsWithdrawal = scalarInt64(
+            "SELECT COALESCE(SUM(amount), 0) FROM savings_withdrawals WHERE date BETWEEN ? AND ?",
             params: [.text(start), .text(end)]
         )
         let expense = scalarInt64(
@@ -733,7 +814,12 @@ public final class FinanceDB: @unchecked Sendable {
             "SELECT COALESCE(SUM(paid), 0) FROM installments WHERE paid > 0 AND paid_date BETWEEN ? AND ?",
             params: [.text(start), .text(end)]
         )
-        return PeriodTotals(income: income, expense: expense, installments: installments)
+        return PeriodTotals(
+            income: income,
+            savingsWithdrawal: savingsWithdrawal,
+            expense: expense,
+            installments: installments
+        )
     }
 
     /// Computes Home rollover balance starting from 1 Mehr 1405 (`JalaliCalendar.balanceStartISO`),
@@ -764,6 +850,7 @@ public final class FinanceDB: @unchecked Sendable {
         )
         return ReportTotals(
             income: t.income,
+            savingsWithdrawal: t.savingsWithdrawal,
             expense: t.expense,
             paidInstallments: t.installments,
             dueInstallments: due
@@ -831,6 +918,7 @@ public final class FinanceDB: @unchecked Sendable {
             expenseCategories: categoryBreakdown(start: start, end: end, kind: .expense),
             incomeCategories: categoryBreakdown(start: start, end: end, kind: .income),
             transactions: Array(transactions(start: start, end: end).reversed()),
+            savingsWithdrawals: Array(savingsWithdrawals(start: start, end: end).reversed()),
             dueInstallments: dueInstallments(start: start, end: end),
             loans: loans(includeArchived: false)
         )
@@ -1308,6 +1396,96 @@ public final class FinanceDB: @unchecked Sendable {
             try run("DELETE FROM asset_history WHERE asset_id = ?", params: [.int(id)])
             try run("DELETE FROM assets WHERE id = ?", params: [.int(id)])
         }
+    }
+
+    // MARK: - Savings Withdrawals (Asset -> Bank Account Balance)
+
+    public func savingsWithdrawals(start: String, end: String) -> [SavingsWithdrawal] {
+        let sql = """
+        SELECT s.id, s.asset_id, s.date, s.amount, s.account_id, s.note, s.created_at,
+               a.name_fa, a.name_en, ast.name
+        FROM savings_withdrawals s
+        LEFT JOIN accounts a ON a.id = s.account_id
+        LEFT JOIN assets ast ON ast.id = s.asset_id
+        WHERE s.date BETWEEN ? AND ?
+        ORDER BY s.date DESC, s.id DESC
+        """
+        return query(sql, params: [.text(start), .text(end)]) { stmt in
+            SavingsWithdrawal(
+                id: self.colInt64(stmt, 0),
+                assetId: self.colOptionalInt64(stmt, 1),
+                date: self.colText(stmt, 2),
+                amount: self.colInt64(stmt, 3),
+                accountId: self.colOptionalInt64(stmt, 4),
+                note: self.colText(stmt, 5),
+                createdAt: self.colText(stmt, 6),
+                accountNameFa: self.colOptionalText(stmt, 7),
+                accountNameEn: self.colOptionalText(stmt, 8),
+                assetName: self.colOptionalText(stmt, 9)
+            )
+        }
+    }
+
+    public func deleteSavingsWithdrawal(id: Int64) {
+        _ = try? run("DELETE FROM savings_withdrawals WHERE id = ?", params: [.int(id)])
+    }
+
+    /// Converts part or all of an asset into Toman in a bank account:
+    /// reduces the asset (logging `asset_history`) and inserts a `savings_withdrawals` row so
+    /// the account balance increases WITHOUT counting toward income.
+    @discardableResult
+    public func convertAssetToAccount(
+        id: Int64,
+        delta: Double,
+        tomanAmount: Int64,
+        date: String,
+        accountId: Int64?,
+        assetNote: String = "",
+        txNote: String = ""
+    ) -> Int64? {
+        guard delta > 0, tomanAmount > 0 else { return nil }
+        return (try? inTransaction {
+            guard let a = asset(id: id) else { return nil }
+            if let key = a.marketKey, !key.isEmpty {
+                let rem = a.quantity - delta
+                let newQty = rem <= 1e-9 ? 0.0 : (rem * 1e8).rounded() / 1e8
+                let storedPrice = scalarInt64("SELECT toman FROM prices WHERE market_key = ?", params: [.text(key)])
+                let unitPrice: Double = storedPrice > 0
+                    ? Double(storedPrice)
+                    : (a.quantity > 0 ? Double(a.amount) / a.quantity : 0)
+                let newAmount = Int64((newQty * unitPrice).rounded())
+                try run(
+                    "UPDATE assets SET quantity = ?, amount = ?, updated_at = ? WHERE id = ?",
+                    params: [.double(newQty), .int(newAmount), .text(date), .int(id)]
+                )
+                try run(
+                    "INSERT INTO asset_history(asset_id, date, old_amount, new_amount, note) VALUES(?,?,?,?,?)",
+                    params: [.int(id), .text(date), .int(a.amount), .int(newAmount), .text(assetNote)]
+                )
+            } else {
+                let newAmount = max(Int64(0), a.amount - Int64(delta.rounded()))
+                try run(
+                    "UPDATE assets SET amount = ?, updated_at = ? WHERE id = ?",
+                    params: [.int(newAmount), .text(date), .int(id)]
+                )
+                try run(
+                    "INSERT INTO asset_history(asset_id, date, old_amount, new_amount, note) VALUES(?,?,?,?,?)",
+                    params: [.int(id), .text(date), .int(a.amount), .int(newAmount), .text(assetNote)]
+                )
+            }
+            let swId = try run(
+                "INSERT INTO savings_withdrawals(asset_id, date, amount, account_id, note, created_at) VALUES(?,?,?,?,?,?)",
+                params: [
+                    .int(id),
+                    .text(date),
+                    .int(tomanAmount),
+                    .optionalInt(accountId),
+                    .text(txNote),
+                    .text(JalaliCalendar.todayISO())
+                ]
+            )
+            return swId
+        }) ?? nil
     }
 
     public func assetHistory(assetId: Int64) -> [AssetHistory] {

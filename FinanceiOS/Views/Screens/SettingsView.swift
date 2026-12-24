@@ -23,20 +23,30 @@ public struct SettingsView: View {
                         onBack: { store.pop() }
                     )
 
-                    // 1. Appearance (7 skins)
-                    sectionHeader(store.t("appearance"), palette: p)
-                    appearanceCard(skin: skin)
+                    // 1. Crystal iOS 26 Skins + Glass Clarity
+                    sectionHeader(store.t("crystal_skins"), palette: p)
+                    crystalAppearanceCard(skin: skin)
                         .staggeredAppear(index: 0)
 
-                    // 2. Language & Currency
-                    sectionHeader(store.t("lang_unit"), palette: p)
-                    languageCurrencyCard(skin: skin)
+                    // 2. UI Architectures (8 switchable layouts)
+                    sectionHeader(store.t("ui_arch"), palette: p)
+                    architecturesCard(skin: skin)
                         .staggeredAppear(index: 1)
 
-                    // 3. Reminders
+                    // 3. Classic Skins (7 original looks)
+                    sectionHeader(store.t("classic_skins"), palette: p)
+                    classicAppearanceCard(skin: skin)
+                        .staggeredAppear(index: 2)
+
+                    // 4. Language & Currency
+                    sectionHeader(store.t("lang_unit"), palette: p)
+                    languageCurrencyCard(skin: skin)
+                        .staggeredAppear(index: 3)
+
+                    // 5. Reminders
                     sectionHeader(store.t("reminders"), palette: p)
                     remindersCard(skin: skin)
-                        .staggeredAppear(index: 2)
+                        .staggeredAppear(index: 4)
 
                     Text(store.t("settings_note"))
                         .font(.vazirCaption)
@@ -64,17 +74,109 @@ public struct SettingsView: View {
             .padding(.top, 2)
     }
 
-    // MARK: - Appearance Card (2-Column 7-Skin Grid)
+    // MARK: - Crystal Skins + Glass Clarity + UI Architectures + Classic Skins
 
     @ViewBuilder
-    private func appearanceCard(skin: AppSkin) -> some View {
+    private func crystalAppearanceCard(skin: AppSkin) -> some View {
+        let p = skin.palette
+        let columns = [
+            GridItem(.flexible(), spacing: 10),
+            GridItem(.flexible(), spacing: 10)
+        ]
+
+        VStack(alignment: .leading, spacing: 12) {
+            LazyVGrid(columns: columns, spacing: 10) {
+                ForEach(AppSkin.crystalSkins) { candidate in
+                    skinTile(candidate: candidate, activeSkin: skin)
+                }
+            }
+
+            Text(store.t("clarity_title"))
+                .font(.vazirCaption)
+                .foregroundColor(p.muted)
+                .padding(.top, 2)
+
+            SegmentedBar(
+                options: [
+                    (value: GlassClarity.ultra, label: store.t("clarity_ultra")),
+                    (value: GlassClarity.silky, label: store.t("clarity_silky")),
+                    (value: GlassClarity.reduced, label: store.t("clarity_reduced"))
+                ],
+                selection: Binding(
+                    get: { store.clarity },
+                    set: { store.setClarity($0) }
+                ),
+                skin: skin
+            )
+        }
+        .financeCard(skin: skin, padding: 14)
+    }
+
+    @ViewBuilder
+    private func architecturesCard(skin: AppSkin) -> some View {
+        let p = skin.palette
         let columns = [
             GridItem(.flexible(), spacing: 10),
             GridItem(.flexible(), spacing: 10)
         ]
 
         LazyVGrid(columns: columns, spacing: 10) {
-            ForEach(AppSkin.allCases) { candidate in
+            ForEach(AppArch.allCases) { arch in
+                let isSelected = (store.arch == arch)
+                Button {
+                    Haptics.selection()
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        store.setArch(arch)
+                    }
+                } label: {
+                    VStack(alignment: .leading, spacing: 5) {
+                        HStack {
+                            AppIconView(name: arch.iconName, size: 15, strokeWidth: 1.9, color: isSelected ? p.accent : p.text)
+                            Spacer()
+                            if !arch.code.isEmpty {
+                                Text(arch.code)
+                                    .font(.vazirMicro)
+                                    .foregroundColor(p.muted)
+                            }
+                        }
+                        Text(store.t(arch.titleKey))
+                            .font(.vazir(12, weight: .bold))
+                            .foregroundColor(p.text)
+                            .lineLimit(1)
+                        Text(store.t(arch.subtitleKey))
+                            .font(.vazirMicro)
+                            .foregroundColor(p.muted)
+                            .lineLimit(2)
+                    }
+                    .padding(10)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background {
+                        let shape = RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        shape
+                            .fill(p.field)
+                            .overlay(
+                                shape.strokeBorder(
+                                    isSelected ? p.accent : p.divider,
+                                    lineWidth: isSelected ? 2 : 1.5
+                                )
+                            )
+                    }
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .financeCard(skin: skin, padding: 14)
+    }
+
+    @ViewBuilder
+    private func classicAppearanceCard(skin: AppSkin) -> some View {
+        let columns = [
+            GridItem(.flexible(), spacing: 10),
+            GridItem(.flexible(), spacing: 10)
+        ]
+
+        LazyVGrid(columns: columns, spacing: 10) {
+            ForEach(AppSkin.classicSkins) { candidate in
                 skinTile(candidate: candidate, activeSkin: skin)
             }
         }

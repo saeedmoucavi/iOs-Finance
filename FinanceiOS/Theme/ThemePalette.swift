@@ -52,10 +52,11 @@ public extension Color {
 
 /// Donut & flow legend colors shared across Classic Home, Reports, and Loan Plan.
 public enum FlowColors {
-    public static let income       = Color(hex: "#4FCBA4")
-    public static let expense      = Color(hex: "#F08A7E")
-    public static let installments = Color(hex: "#E3C06A")
-    public static let carry        = Color(hex: "#C7CED6")
+    public static let income            = Color(hex: "#4FCBA4")
+    public static let savingsWithdrawal = Color(hex: "#7FA7E0")
+    public static let expense           = Color(hex: "#F08A7E")
+    public static let installments      = Color(hex: "#E3C06A")
+    public static let carry             = Color(hex: "#C7CED6")
 }
 
 /// Classic Home category bar colors by rank (index 5 reserved for "Others").
@@ -812,27 +813,260 @@ public struct ThemePalette {
         softLightShadow: Color(hex: "#FFFFFF"),
         softButtonDarkShadow: Color(hex: "#B9BFCB")
     )
+    /// Helper to build dark Crystal iOS 26 Liquid Glass palettes cleanly with identical optical glass geometry.
+    private static func makeDarkCrystal(
+        bg: String,
+        card: String,
+        accent: String,
+        accentTop: String,
+        onAccent: String,
+        catColors: [Color]
+    ) -> ThemePalette {
+        ThemePalette(
+            background: Color(hex: bg),
+            card: Color(hex: card),
+            itemSurface: Color(hex: card),
+            text: Color(hex: "#F1F5F9"),
+            textSecondary: Color(hex: "#B5C2D4"),
+            muted: Color(hex: "#8A99AE"),
+            hairline: Color.white.opacity(0.18),
+            divider: Color.white.opacity(0.09),
+            field: Color.white.opacity(0.08),
+            track: Color.white.opacity(0.10),
+            accent: Color(hex: accent),
+            accentTop: Color(hex: accentTop),
+            onAccent: Color(hex: onAccent),
+            heroBackground: Color.white.opacity(0.10),
+            heroEdge: Color.white.opacity(0.20),
+            heroInk: Color(hex: "#FFFFFF"),
+            heroMuted: Color(hex: "#B5C2D4"),
+            heroLine: Color.white.opacity(0.24),
+            heroTint: Color.white.opacity(0.09),
+            positive: Color(hex: "#6CE0B3"),
+            negative: Color(hex: "#FB7185"),
+            gold: Color(hex: "#F2C96B"),
+            positiveBg: Color(hex: "#6CE0B3", alpha: 0.14),
+            negativeBg: Color(hex: "#FB7185", alpha: 0.14),
+            goldBg: Color(hex: "#F2C96B", alpha: 0.14),
+            navBackground: Color(hex: card),
+            navActive: Color(hex: accent),
+            fabTop: Color(hex: accentTop),
+            fabBottom: Color(hex: accent),
+            fabIcon: Color(hex: onAccent),
+            scrim: Color.black.opacity(0.56),
+            toastBg: Color(hex: "#0F172A"),
+            toastText: Color(hex: "#FFFFFF"),
+            pillBgTop: Color.white.opacity(0.14),
+            pillBgBottom: Color.white.opacity(0.07),
+            pillTrackOnDark: Color.black.opacity(0.30),
+            pillFillStart: Color(hex: accent),
+            pillFillEnd: Color(hex: accentTop),
+            pillPercentOnDark: Color(hex: "#FFFFFF"),
+            stripBgStart: Color.white.opacity(0.13),
+            stripBgEnd: Color.white.opacity(0.05),
+            stripGlow: nil,
+            stripInk: Color(hex: "#FFFFFF"),
+            stripMuted: Color.white.opacity(0.72),
+            stripLine: Color.white.opacity(0.22),
+            stripTint: Color.white.opacity(0.10),
+            monthChipBg: Color.white.opacity(0.11),
+            monthChipBorder: Color.white.opacity(0.20),
+            glassTop: Color.white.opacity(0.15),
+            glassBottom: Color.white.opacity(0.05),
+            glassSoft: Color.white.opacity(0.07),
+            glassLine: Color.white.opacity(0.20),
+            glassHighlight: Color.white.opacity(0.32),
+            glassShadow: Color.black.opacity(0.38),
+            catColors: catColors,
+            radii: .glass,
+            cardBorderWidth: 1,
+            cardBorderColor: Color.white.opacity(0.20),
+            controlBorderWidth: 1,
+            controlBorderColor: Color.white.opacity(0.20),
+            shadowColor: Color.black.opacity(0.38),
+            shadowRadius: 18, shadowX: 0, shadowY: 10,
+            navShadowColor: Color.black.opacity(0.38),
+            navShadowRadius: 18, navShadowX: 0, navShadowY: 10,
+            softDarkShadow: .clear, softLightShadow: .clear, softButtonDarkShadow: .clear
+        )
+    }
+
+    /// Helper to build light Crystal iOS 26 Liquid Glass palettes cleanly.
+    private static func makeLightCrystal(
+        bg: String,
+        accent: String,
+        accentTop: String,
+        catColors: [Color]
+    ) -> ThemePalette {
+        ThemePalette(
+            background: Color(hex: bg),
+            card: Color(hex: "#FFFFFF"),
+            itemSurface: Color(hex: "#FFFFFF"),
+            text: Color(hex: "#0F172A"),
+            textSecondary: Color(hex: "#475569"),
+            muted: Color(hex: "#64748B"),
+            hairline: Color(hex: "#0F172A", alpha: 0.14),
+            divider: Color(hex: "#0F172A", alpha: 0.07),
+            field: Color(hex: "#0F172A", alpha: 0.055),
+            track: Color(hex: "#0F172A", alpha: 0.08),
+            accent: Color(hex: accent),
+            accentTop: Color(hex: accentTop),
+            onAccent: Color(hex: "#FFFFFF"),
+            heroBackground: Color.white.opacity(0.68),
+            heroEdge: Color.white.opacity(0.92),
+            heroInk: Color(hex: "#0F172A"),
+            heroMuted: Color(hex: "#475569"),
+            heroLine: Color(hex: "#0F172A", alpha: 0.15),
+            heroTint: Color(hex: "#0F172A", alpha: 0.06),
+            positive: Color(hex: "#059669"),
+            negative: Color(hex: "#E11D48"),
+            gold: Color(hex: "#B45309"),
+            positiveBg: Color(hex: "#D1FAE5"),
+            negativeBg: Color(hex: "#FFE4E6"),
+            goldBg: Color(hex: "#FEF3C7"),
+            navBackground: Color.white.opacity(0.72),
+            navActive: Color(hex: accent),
+            fabTop: Color(hex: accentTop),
+            fabBottom: Color(hex: accent),
+            fabIcon: Color(hex: "#FFFFFF"),
+            scrim: Color(hex: "#0F172A", alpha: 0.30),
+            toastBg: Color(hex: "#0F172A"),
+            toastText: Color(hex: "#FFFFFF"),
+            pillBgTop: Color(hex: accentTop),
+            pillBgBottom: Color(hex: accent),
+            pillTrackOnDark: Color(hex: "#0F172A", alpha: 0.09),
+            pillFillStart: Color(hex: accent),
+            pillFillEnd: Color(hex: accentTop),
+            pillPercentOnDark: Color(hex: "#0F172A"),
+            stripBgStart: Color.white.opacity(0.78),
+            stripBgEnd: Color.white.opacity(0.50),
+            stripGlow: nil,
+            stripInk: Color(hex: "#0F172A"),
+            stripMuted: Color(hex: "#475569"),
+            stripLine: Color(hex: "#0F172A", alpha: 0.14),
+            stripTint: Color(hex: "#0F172A", alpha: 0.06),
+            monthChipBg: Color.white.opacity(0.70),
+            monthChipBorder: Color.white.opacity(0.92),
+            glassTop: Color.white.opacity(0.76),
+            glassBottom: Color.white.opacity(0.46),
+            glassSoft: Color.white.opacity(0.54),
+            glassLine: Color.white.opacity(0.88),
+            glassHighlight: Color.white.opacity(0.98),
+            glassShadow: Color(hex: "#0F172A", alpha: 0.10),
+            catColors: catColors,
+            radii: .glass,
+            cardBorderWidth: 1,
+            cardBorderColor: Color.white.opacity(0.88),
+            controlBorderWidth: 1,
+            controlBorderColor: Color(hex: "#0F172A", alpha: 0.13),
+            shadowColor: Color(hex: "#0F172A", alpha: 0.10),
+            shadowRadius: 16, shadowX: 0, shadowY: 8,
+            navShadowColor: Color(hex: "#0F172A", alpha: 0.10),
+            navShadowRadius: 16, navShadowX: 0, navShadowY: 8,
+            softDarkShadow: .clear, softLightShadow: .clear, softButtonDarkShadow: .clear
+        )
+    }
+
+    public static let crystalGraphiteSteel = makeDarkCrystal(
+        bg: "#12161D", card: "#1B212B", accent: "#5E7595", accentTop: "#7B95B8", onAccent: "#FFFFFF",
+        catColors: [Color(hex: "#F08A7E"), Color(hex: "#E3C06A"), Color(hex: "#7FA7E0"), Color(hex: "#4FCBA4"), Color(hex: "#9AA3AE")]
+    )
+    public static let crystalNordicSlate = makeDarkCrystal(
+        bg: "#141C26", card: "#1E2836", accent: "#637B9B", accentTop: "#839EC2", onAccent: "#FFFFFF",
+        catColors: [Color(hex: "#7FA7E0"), Color(hex: "#4FCBA4"), Color(hex: "#E3C06A"), Color(hex: "#F08A7E"), Color(hex: "#9AA3AE")]
+    )
+    public static let crystalMonochromePlatinum = makeDarkCrystal(
+        bg: "#181818", card: "#242423", accent: "#8C939C", accentTop: "#B4BBC4", onAccent: "#141413",
+        catColors: [Color(hex: "#E5E7EB"), Color(hex: "#B5BBC4"), Color(hex: "#8A9099"), Color(hex: "#60656E"), Color(hex: "#44484F")]
+    )
+    public static let crystalIOS26Pure = makeLightCrystal(
+        bg: "#DCEEFF", accent: "#0284C7", accentTop: "#38BDF8",
+        catColors: [Color(hex: "#0284C7"), Color(hex: "#0EA5E9"), Color(hex: "#38BDF8"), Color(hex: "#7DD3FC"), Color(hex: "#94A3B8")]
+    )
+    public static let crystalDiamondDaylight = makeLightCrystal(
+        bg: "#E8EFFB", accent: "#1D4ED8", accentTop: "#3B82F6",
+        catColors: [Color(hex: "#1D4ED8"), Color(hex: "#3B82F6"), Color(hex: "#60A5FA"), Color(hex: "#93C5FD"), Color(hex: "#94A3B8")]
+    )
+    public static let crystalEmeraldLagoon = makeLightCrystal(
+        bg: "#DFF8F2", accent: "#059669", accentTop: "#10B981",
+        catColors: [Color(hex: "#059669"), Color(hex: "#10B981"), Color(hex: "#34D399"), Color(hex: "#6EE7B7"), Color(hex: "#94A3B8")]
+    )
+    public static let crystalAuroraPrism = makeLightCrystal(
+        bg: "#EFEBFD", accent: "#6366F1", accentTop: "#818CF8",
+        catColors: [Color(hex: "#6366F1"), Color(hex: "#EC4899"), Color(hex: "#0EA5E9"), Color(hex: "#10B981"), Color(hex: "#94A3B8")]
+    )
+    public static let crystalSapphireDepth = makeDarkCrystal(
+        bg: "#061229", card: "#0D1E3F", accent: "#38BDF8", accentTop: "#7DD3FC", onAccent: "#061229",
+        catColors: [Color(hex: "#38BDF8"), Color(hex: "#818CF8"), Color(hex: "#34D399"), Color(hex: "#F472B6"), Color(hex: "#94A3B8")]
+    )
+    public static let crystalArcticIce = makeLightCrystal(
+        bg: "#E3F3FF", accent: "#0284C7", accentTop: "#0EA5E9",
+        catColors: [Color(hex: "#0284C7"), Color(hex: "#06B6D4"), Color(hex: "#38BDF8"), Color(hex: "#67E8F9"), Color(hex: "#94A3B8")]
+    )
 }
 
 // MARK: - AppSkin Extensions
 
 public extension AppSkin {
+    static var crystalSkins: [AppSkin] {
+        [
+            .crystalGraphiteSteel, .crystalNordicSlate, .crystalMonochromePlatinum,
+            .crystalIOS26Pure, .crystalDiamondDaylight, .crystalEmeraldLagoon,
+            .crystalAuroraPrism, .crystalSapphireDepth, .crystalArcticIce
+        ]
+    }
+
+    static var classicSkins: [AppSkin] {
+        [.light, .dark, .glassNight, .glassGraphite, .glassSnow, .brutal, .soft]
+    }
+
+    var isCrystal: Bool {
+        rawValue.hasPrefix("crystal-")
+    }
+
+    var skinCode: String {
+        switch self {
+        case .crystalGraphiteSteel: return "#45·1"
+        case .crystalNordicSlate: return "#45·2"
+        case .crystalMonochromePlatinum: return "#45·3"
+        case .crystalIOS26Pure: return "#53"
+        case .crystalDiamondDaylight: return "#54"
+        case .crystalEmeraldLagoon: return "#55"
+        case .crystalAuroraPrism: return "#58"
+        case .crystalSapphireDepth: return "#56"
+        case .crystalArcticIce: return "#59"
+        default: return ""
+        }
+    }
+
     var palette: ThemePalette {
         switch self {
-        case .light:         return .light
-        case .dark:          return .dark
-        case .glassNight:    return .glassNight
-        case .glassGraphite: return .glassGraphite
-        case .glassSnow:     return .glassSnow
-        case .brutal:        return .brutal
-        case .soft:          return .soft
+        case .crystalGraphiteSteel:      return .crystalGraphiteSteel
+        case .crystalNordicSlate:        return .crystalNordicSlate
+        case .crystalMonochromePlatinum: return .crystalMonochromePlatinum
+        case .crystalIOS26Pure:          return .crystalIOS26Pure
+        case .crystalDiamondDaylight:    return .crystalDiamondDaylight
+        case .crystalEmeraldLagoon:      return .crystalEmeraldLagoon
+        case .crystalAuroraPrism:        return .crystalAuroraPrism
+        case .crystalSapphireDepth:      return .crystalSapphireDepth
+        case .crystalArcticIce:          return .crystalArcticIce
+        case .light:                     return .light
+        case .dark:                      return .dark
+        case .glassNight:                return .glassNight
+        case .glassGraphite:             return .glassGraphite
+        case .glassSnow:                 return .glassSnow
+        case .brutal:                    return .brutal
+        case .soft:                      return .soft
         }
     }
 
     var isDark: Bool {
         switch self {
-        case .dark, .glassNight, .glassGraphite: return true
-        case .light, .glassSnow, .brutal, .soft: return false
+        case .dark, .glassNight, .glassGraphite,
+             .crystalGraphiteSteel, .crystalNordicSlate, .crystalMonochromePlatinum, .crystalSapphireDepth:
+            return true
+        default:
+            return false
         }
     }
 
@@ -840,12 +1074,12 @@ public extension AppSkin {
         isDark ? .dark : .light
     }
 
-    /// Newer 5 skins use the tiled Home Balance hero + horizontal stacked expense bar.
+    /// Newer & crystal skins use the tiled Home Balance hero + horizontal stacked expense bar.
     var isFreshLayout: Bool {
         self != .light && self != .dark
     }
 
-    /// Newer 5 skins float the bottom nav bar as a rounded pill inset from screen edges.
+    /// Newer & crystal skins float the bottom nav bar as a rounded pill inset from screen edges.
     var isFloatingNav: Bool {
         self != .light && self != .dark
     }
@@ -853,29 +1087,42 @@ public extension AppSkin {
     var isGlass: Bool {
         switch self {
         case .glassNight, .glassGraphite, .glassSnow: return true
-        default: return false
+        default: return isCrystal
         }
     }
 
     var isBrutal: Bool { self == .brutal }
     var isSoft: Bool { self == .soft }
 
-    /// Localization key in `Strings.swift` (`theme_light`, `theme_glass_night`, etc.).
+    var hasMonthStepper: Bool { self == .crystalEmeraldLagoon }
+    var hasPayPill: Bool { self == .crystalEmeraldLagoon }
+
+    /// Localization key in `Strings.swift` (`theme_light`, `theme_crystal_graphite_steel`, etc.).
     var titleKey: String {
-        switch self {
-        case .light:         return "theme_light"
-        case .dark:          return "theme_dark"
-        case .glassNight:    return "theme_glass_night"
-        case .glassGraphite: return "theme_glass_graphite"
-        case .glassSnow:     return "theme_glass_snow"
-        case .brutal:        return "theme_brutal"
-        case .soft:          return "theme_soft"
-        }
+        "theme_\(rawValue.replacingOccurrences(of: "-", with: "_"))"
     }
 
     /// Mini phone preview swatches for Settings > Appearance (`js/theme.js` `pv`).
     var previewSwatches: SkinPreviewSwatches {
         switch self {
+        case .crystalGraphiteSteel:
+            return SkinPreviewSwatches(pageStart: Color(hex: "#2C3139"), pageEnd: Color(hex: "#12161D"), hero: Color.white.opacity(0.17), card: Color.white.opacity(0.11), accent: Color(hex: "#5E7595"))
+        case .crystalNordicSlate:
+            return SkinPreviewSwatches(pageStart: Color(hex: "#313B48"), pageEnd: Color(hex: "#141C26"), hero: Color.white.opacity(0.18), card: Color.white.opacity(0.12), accent: Color(hex: "#637B9B"))
+        case .crystalMonochromePlatinum:
+            return SkinPreviewSwatches(pageStart: Color(hex: "#3D3D3C"), pageEnd: Color(hex: "#141413"), hero: Color.white.opacity(0.18), card: Color.white.opacity(0.12), accent: Color(hex: "#727881"))
+        case .crystalIOS26Pure:
+            return SkinPreviewSwatches(pageStart: Color(hex: "#BFE2FF"), pageEnd: Color(hex: "#D4E7FF"), hero: Color.white.opacity(0.54), card: Color.white.opacity(0.40), accent: Color(hex: "#0284C7"))
+        case .crystalDiamondDaylight:
+            return SkinPreviewSwatches(pageStart: Color(hex: "#C9DBFF"), pageEnd: Color(hex: "#DCE6FF"), hero: Color.white.opacity(0.62), card: Color.white.opacity(0.46), accent: Color(hex: "#1D4ED8"))
+        case .crystalEmeraldLagoon:
+            return SkinPreviewSwatches(pageStart: Color(hex: "#A7F3D0"), pageEnd: Color(hex: "#BAE6FD"), hero: Color.white.opacity(0.54), card: Color.white.opacity(0.38), accent: Color(hex: "#059669"))
+        case .crystalAuroraPrism:
+            return SkinPreviewSwatches(pageStart: Color(hex: "#BAE6FD"), pageEnd: Color(hex: "#FBCFE8"), hero: Color.white.opacity(0.52), card: Color.white.opacity(0.36), accent: Color(hex: "#6366F1"))
+        case .crystalSapphireDepth:
+            return SkinPreviewSwatches(pageStart: Color(hex: "#0EA5E9"), pageEnd: Color(hex: "#1E1B4B"), hero: Color.white.opacity(0.18), card: Color.white.opacity(0.10), accent: Color(hex: "#38BDF8"))
+        case .crystalArcticIce:
+            return SkinPreviewSwatches(pageStart: Color(hex: "#7DD3FC"), pageEnd: Color(hex: "#BFDBFE"), hero: Color.white.opacity(0.46), card: Color.white.opacity(0.32), accent: Color(hex: "#0284C7"))
         case .light:
             return SkinPreviewSwatches(
                 pageStart: Color(hex: "#ECEDEF"),
@@ -937,7 +1184,7 @@ public extension AppSkin {
 // MARK: - Ambient Skin Wallpaper View
 
 /// Renders the exact page canvas behind every screen: solid base fill for classic/brutal/soft,
-/// or the dual ambient radial-glow wallpapers for the 3 Liquid Glass skins (`css/skins.css`).
+/// or dual ambient radial-glow wallpapers for Liquid Glass & Crystal iOS 26 skins.
 public struct SkinWallpaperView: View {
     public let skin: AppSkin
 
@@ -977,19 +1224,37 @@ public struct SkinWallpaperView: View {
 
     private var topGlowColor: Color {
         switch skin {
-        case .glassNight:    return Color(hex: "#4673D2", alpha: 0.45)
-        case .glassGraphite: return Color.white.opacity(0.13)
-        case .glassSnow:     return Color(hex: "#96BEFF", alpha: 0.55)
-        default:             return .clear
+        case .crystalGraphiteSteel:      return Color(hex: "#5E7595", alpha: 0.34)
+        case .crystalNordicSlate:        return Color(hex: "#637B9B", alpha: 0.36)
+        case .crystalMonochromePlatinum: return Color.white.opacity(0.14)
+        case .crystalIOS26Pure:          return Color(hex: "#7DD3FC", alpha: 0.55)
+        case .crystalDiamondDaylight:    return Color(hex: "#93C5FD", alpha: 0.50)
+        case .crystalEmeraldLagoon:      return Color(hex: "#6EE7B7", alpha: 0.52)
+        case .crystalAuroraPrism:        return Color(hex: "#C4B5FD", alpha: 0.52)
+        case .crystalSapphireDepth:      return Color(hex: "#0EA5E9", alpha: 0.42)
+        case .crystalArcticIce:          return Color(hex: "#38BDF8", alpha: 0.48)
+        case .glassNight:                return Color(hex: "#4673D2", alpha: 0.45)
+        case .glassGraphite:             return Color.white.opacity(0.13)
+        case .glassSnow:                 return Color(hex: "#96BEFF", alpha: 0.55)
+        default:                         return .clear
         }
     }
 
     private var bottomGlowColor: Color {
         switch skin {
-        case .glassNight:    return Color(hex: "#28468C", alpha: 0.28)
-        case .glassGraphite: return Color.white.opacity(0.05)
-        case .glassSnow:     return Color(hex: "#C3D4F0", alpha: 0.65)
-        default:             return .clear
+        case .crystalGraphiteSteel:      return Color(hex: "#334155", alpha: 0.30)
+        case .crystalNordicSlate:        return Color(hex: "#3B5270", alpha: 0.30)
+        case .crystalMonochromePlatinum: return Color.white.opacity(0.06)
+        case .crystalIOS26Pure:          return Color(hex: "#BAE6FD", alpha: 0.55)
+        case .crystalDiamondDaylight:    return Color(hex: "#C7D2FE", alpha: 0.50)
+        case .crystalEmeraldLagoon:      return Color(hex: "#99F6E4", alpha: 0.50)
+        case .crystalAuroraPrism:        return Color(hex: "#FBCFE8", alpha: 0.55)
+        case .crystalSapphireDepth:      return Color(hex: "#312E81", alpha: 0.45)
+        case .crystalArcticIce:          return Color(hex: "#BAE6FD", alpha: 0.50)
+        case .glassNight:                return Color(hex: "#28468C", alpha: 0.28)
+        case .glassGraphite:             return Color.white.opacity(0.05)
+        case .glassSnow:                 return Color(hex: "#C3D4F0", alpha: 0.65)
+        default:                         return .clear
         }
     }
 }

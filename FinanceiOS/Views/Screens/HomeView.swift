@@ -11,41 +11,48 @@ public struct HomeView: View {
         let p = skin.palette
         let summary = store.homeSummary()
 
-        ScrollView(showsIndicators: false) {
-            VStack(spacing: 12) {
-                headerRow(summary: summary, skin: skin, palette: p)
-                    .staggeredAppear(index: 0)
-
-                if summary.needsBackupReminder {
-                    backupReminderBanner(skin: skin, palette: p)
+        if store.arch != .classic {
+            HomeArchitecturesView(summary: summary)
+        } else {
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 12) {
+                    headerRow(summary: summary, skin: skin, palette: p)
                         .staggeredAppear(index: 0)
+
+                    PendingSmsBannerView()
+                        .staggeredAppear(index: 0)
+
+                    if summary.needsBackupReminder {
+                        backupReminderBanner(skin: skin, palette: p)
+                            .staggeredAppear(index: 0)
+                    }
+
+                    if skin.isFreshLayout {
+                        freshBalanceHero(summary: summary, skin: skin, palette: p)
+                            .staggeredAppear(index: 1)
+                    } else {
+                        classicBalanceHero(summary: summary, skin: skin, palette: p)
+                            .staggeredAppear(index: 1)
+                    }
+
+                    loanDebtStrip(summary: summary, skin: skin, palette: p)
+                        .staggeredAppear(index: 2)
+
+                    if skin.isFreshLayout {
+                        freshExpensesCard(summary: summary, skin: skin, palette: p)
+                            .staggeredAppear(index: 3)
+                    } else {
+                        classicExpensesCard(summary: summary, skin: skin, palette: p)
+                            .staggeredAppear(index: 3)
+                    }
+
+                    upcomingInstallmentsCard(summary: summary, skin: skin, palette: p)
+                        .staggeredAppear(index: 4)
                 }
-
-                if skin.isFreshLayout {
-                    freshBalanceHero(summary: summary, skin: skin, palette: p)
-                        .staggeredAppear(index: 1)
-                } else {
-                    classicBalanceHero(summary: summary, skin: skin, palette: p)
-                        .staggeredAppear(index: 1)
-                }
-
-                loanDebtStrip(summary: summary, skin: skin, palette: p)
-                    .staggeredAppear(index: 2)
-
-                if skin.isFreshLayout {
-                    freshExpensesCard(summary: summary, skin: skin, palette: p)
-                        .staggeredAppear(index: 3)
-                } else {
-                    classicExpensesCard(summary: summary, skin: skin, palette: p)
-                        .staggeredAppear(index: 3)
-                }
-
-                upcomingInstallmentsCard(summary: summary, skin: skin, palette: p)
-                    .staggeredAppear(index: 4)
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+                .padding(.bottom, 120)
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 12)
-            .padding(.bottom, 120)
         }
     }
 
@@ -65,9 +72,36 @@ public struct HomeView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            Text(store.monthYear(year: summary.today.year, month: summary.today.month))
+            if skin.hasMonthStepper {
+                HStack(spacing: 4) {
+                    Button { Haptics.light(); store.shiftHomeMonth(by: -1) } label: {
+                        AppIconView(name: store.lang.isRTL ? "chev_right" : "chev_left", size: 13, strokeWidth: 2)
+                    }
+                    .buttonStyle(.plain)
+                    Text(store.monthYear(year: summary.today.year, month: summary.today.month))
+                        .font(.vazir(12, weight: .semibold))
+                        .foregroundColor(p.text)
+                        .lineLimit(1)
+                    Button { Haptics.light(); store.shiftHomeMonth(by: 1) } label: {
+                        AppIconView(name: store.lang.isRTL ? "chev_left" : "chev_right", size: 13, strokeWidth: 2)
+                    }
+                    .buttonStyle(.plain)
+                }
                 .financeMonthChip(skin: skin)
-                .lineLimit(1)
+            } else {
+                Text(store.monthYear(year: summary.today.year, month: summary.today.month))
+                    .financeMonthChip(skin: skin)
+                    .lineLimit(1)
+            }
+
+            Button {
+                Haptics.light()
+                store.presentStyleSheet()
+            } label: {
+                AppIconView(name: "layers", size: 17, strokeWidth: 1.8)
+            }
+            .financeRingButton(skin: skin, size: 36)
+            .accessibilityLabel(store.t("quick_style"))
 
             Button {
                 Haptics.light()
@@ -195,6 +229,12 @@ public struct HomeView: View {
                             palette: p
                         )
                         legendRow(
+                            color: FlowColors.savingsWithdrawal,
+                            label: store.t("savings_withdrawal"),
+                            value: store.money(summary.totals.savingsWithdrawal),
+                            palette: p
+                        )
+                        legendRow(
                             color: FlowColors.expense,
                             label: store.t("expenses"),
                             value: store.money(summary.totals.expense),
@@ -213,11 +253,13 @@ public struct HomeView: View {
                 DonutChartView(
                     values: [
                         Double(summary.totals.income),
+                        Double(summary.totals.savingsWithdrawal),
                         Double(summary.totals.expense),
                         Double(summary.totals.installments)
                     ],
                     colors: [
                         FlowColors.income,
+                        FlowColors.savingsWithdrawal,
                         FlowColors.expense,
                         FlowColors.installments
                     ],
@@ -316,6 +358,20 @@ public struct HomeView: View {
                         palette: p
                     )
                 }
+
+                HStack {
+                    Text(store.t("savings_withdrawal"))
+                        .font(.vazirCaption)
+                        .foregroundColor(p.heroMuted)
+                    Spacer()
+                    BiDiNumberText(
+                        store.money(summary.totals.savingsWithdrawal),
+                        font: .vazir(15, weight: .semibold),
+                        color: FlowColors.savingsWithdrawal
+                    )
+                }
+                .frame(maxWidth: .infinity)
+                .financeHeroSubTile(skin: skin)
             }
             .financeHeroCard(skin: skin, padding: 18)
         }

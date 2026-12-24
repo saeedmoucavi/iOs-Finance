@@ -478,4 +478,131 @@ final class FinanceiOSTests: XCTestCase {
         XCTAssertEqual(h1, h2)
         XCTAssertNotEqual(h1, h3)
     }
+
+    // MARK: - 7. Crystal Skins, Architectures, Asset Conversion & Savings Withdrawals Tests
+
+    func testSkinsAndArchitecturesParity() {
+        XCTAssertEqual(AppSkin.allCases.count, 16)
+        XCTAssertEqual(AppSkin.crystalSkins.count, 9)
+        XCTAssertEqual(AppSkin.classicSkins.count, 7)
+        XCTAssertEqual(AppArch.allCases.count, 8)
+        XCTAssertEqual(AppSkin.resolve(saved: "bento-graphite-steel", systemIsDark: false), .crystalGraphiteSteel)
+        XCTAssertEqual(AppArch.resolve(saved: nil), .bentoLaunchpad)
+    }
+
+    func testAssetConversionToSavingsWithdrawalDoesNotPolluteIncome() throws {
+        let db = try FinanceDB(inMemory: true)
+        let today = "2026-10-05"
+        let (ms, me) = JalaliCalendar.monthRange(year: 1405, month: 7)
+        let bankAcc = db.accounts().first(where: { $0.kind == "card" })
+        let salaryCat = db.categories(kind: .income).first
+
+        db.addTransaction(kind: .income, date: today, amount: 20_000_000, categoryId: salaryCat?.id, accountId: bankAcc?.id, note: "Salary")
+        db.savePrices([MarketPrice(marketKey: "137121", title: "gold18", toman: 6_000_000, changePct: 0, updatedAt: "2026-10-05T10:00:00Z")])
+        let goldId = db.addAsset(name: "طلای ۱۸ عیار", kind: .gold, amount: 30_000_000, note: "", marketKey: "137121", quantity: 5, since: today)
+
+        let swId = db.convertAssetToAccount(
+            id: goldId,
+            delta: 2,
+            tomanAmount: 12_000_000,
+            date: today,
+            accountId: bankAcc?.id,
+            assetNote: "−۲ گرم · تبدیل به حساب بانکی",
+            txNote: "۲ گرم طلای ۱۸ عیار"
+        )
+        XCTAssertNotNil(swId)
+
+        let tot = db.totals(start: ms, end: me)
+        XCTAssertEqual(tot.income, 20_000_000)
+        XCTAssertEqual(tot.savingsWithdrawal, 12_000_000)
+        XCTAssertEqual(tot.net, 32_000_000)
+        XCTAssertEqual(db.transactions(start: ms, end: me, kind: .income).count, 1)
+        XCTAssertEqual(db.savingsWithdrawals(start: ms, end: me).count, 1)
+
+        let updatedGold = db.asset(id: goldId)
+        XCTAssertEqual(updatedGold?.quantity ?? 0, 3.0, accuracy: 0.0001)
+        XCTAssertEqual(updatedGold?.amount, 18_000_000)
+
+        if let swId {
+            db.deleteSavingsWithdrawal(id: swId)
+        }
+        let afterDel = db.totals(start: ms, end: me)
+        XCTAssertEqual(afterDel.savingsWithdrawal, 0)
+        XCTAssertEqual(afterDel.net, 20_000_000)
+    }
+
+    // MARK: - 8. Bank SMS Parser & Incomplete Transaction Workflow Tests
+
+    func testBankSmsParserIranianFormatsAndRejections() {
+        let mellat = BankSmsService.parseBankWithdrawalSms(
+            "بانک ملت\nبرداشت از حساب\nمبلغ: 2,500,000 ریال\nتاریخ: 1405/09/28\nمانده: 48,120,000 ریال",
+            defaultUnit: .rial
+        )
+        XCTAssertEqual(mellat?.amountToman, 250_000)
+        XCTAssertEqual(mellat?.bankName, "بانک ملت")
+
+        let khavarmianeh = BankSmsService.parseBankWithdrawalSms(
+            "بانک خاورمیانه\nبرداشت از حساب: 4,200,000 ریال\nمانده: 31,000,000 ریال",
+            defaultUnit: .rial
+        )
+        XCTAssertEqual(khavarmianeh?.amountToman, 420_000)
+        XCTAssertEqual(khavarmianeh?.bankName, "بانک خاورمیانه")
+
+        let blu = BankSmsService.parseBankWithdrawalSms(
+            "بلوبانک\nخرید از سوپرمارکت\nمبلغ: ۲۵۰٬۰۰۰ تومان\nبرداشت از حساب\nمانده: ۴٬۲۰۰٬۰۰۰ تومان",
+            defaultUnit: .rial
+        )
+        XCTAssertEqual(blu?.amountToman, 250_000)
+        XCTAssertEqual(blu?.bankName, "بلوبانک")
+
+        XCTAssertNil(BankSmsService.parseBankWithdrawalSms("رمز پویا: 482910 مبلغ 1,500,000 ریال بانک ملت"))
+        XCTAssertNil(BankSmsService.parseBankWithdrawalSms("بانک ملت\nواریز به حساب\nمبلغ: 5,000,000 ریال\nمانده: 20,000,000 ریال"))
+        XCTAssertNil(BankSmsService.parseBankWithdrawalSms("سلام ساعت 5 میبینمت"))
+    }
+
+    func testBankSmsIncompleteTransactionImportAndCompletion() throws {
+        let db = try FinanceDB(inMemory: true)
+        let sms = "بانک سامان برداشت 3,400,000 ریال از حساب 812-100-1 مانده: 22,500,000 ریال"
+
+        // Blocked when disabled
+        let rDisabled = BankSmsService.importSmsText(sms, into: db, respectEnabledSetting: true)
+        XCTAssertTrue(rDisabled.disabled)
+        XCTAssertEqual(rDisabled.added, 0)
+
+        // Enable & import
+        db.setSetting("sms_enabled", value: "1")
+        let r1 = BankSmsService.importSmsText(sms, into: db, respectEnabledSetting: true)
+        XCTAssertEqual(r1.added, 1)
+        XCTAssertEqual(db.pendingSmsCount(), 1)
+
+        // Duplicate ignored
+        let rDup = BankSmsService.importSmsText(sms, into: db, respectEnabledSetting: true)
+        XCTAssertEqual(rDup.added, 0)
+        XCTAssertEqual(rDup.duplicate, 1)
+
+        // Complete by assigning category
+        let pending = db.pendingSmsTransactions()
+        XCTAssertEqual(pending.count, 1)
+        XCTAssertNil(pending[0].categoryId)
+        XCTAssertEqual(pending[0].amount, 340_000)
+        XCTAssertTrue(db.isPendingSmsTx(id: pending[0].id))
+
+        let expCat = db.categories(kind: .expense)[0]
+        db.updateTransaction(
+            id: pending[0].id,
+            kind: .expense,
+            date: pending[0].date,
+            amount: pending[0].amount,
+            categoryId: expCat.id,
+            accountId: pending[0].accountId,
+            note: pending[0].note
+        )
+        XCTAssertEqual(db.pendingSmsCount(), 0)
+        XCTAssertFalse(db.isPendingSmsTx(id: pending[0].id))
+
+        // URL scheme extraction
+        let encoded = sms.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed)!
+        let url = URL(string: "financeios://sms?text=\(encoded)")!
+        XCTAssertEqual(BankSmsService.extractSmsPayload(from: url), sms)
+    }
 }

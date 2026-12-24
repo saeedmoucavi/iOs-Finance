@@ -38,7 +38,7 @@ private struct AppRootContainer: View {
                 store.handleScenePhase(newPhase)
             }
             .onOpenURL { url in
-                store.stageImport(from: url)
+                store.handleIncomingURL(url)
             }
     }
 }
