@@ -880,7 +880,6 @@ public struct HomeArchitecturesView: View {
 
     private var treemapMosaicBody: some View {
         let skin = store.skin
-        let p = skin.palette
         let isAsset = store.archMosaicMode == "asset"
         let items: [(title: String, val: Int64, catId: Int64?)] = isAsset
             ? store.assets().filter { $0.amount > 0 }.map { a in

@@ -97,7 +97,7 @@ public enum BankSmsService {
     private static let stripDatesRegex = makeRegex(#"\b\d{2,4}[\/\-]\d{1,2}[\/\-]\d{1,2}\b"#)
     private static let stripTimesRegex = makeRegex(#"\b\d{1,2}:\d{2}(?::\d{2})?\b"#)
     private static let stripMaskedCardRegex = makeRegex(#"\d{2,6}\*+\d{2,6}|\*\d{3,6}"#)
-    private static let stripLabeledIdsRegex = makeRegex(#"(?:حساب|کارت|شبا|شماره|پیگیری|ارجاع|ترمینال|پایانه|پذیرنده|مرجع)\s*[:：#\-]?\s*[A-Za-z]{0,2}[\d\-*.]+"#)
+    private static let stripLabeledIdsRegex = makeRegex(#"(?:حساب|کارت|شبا|شماره|پیگیری|ارجاع|ترمینال|پایانه|پذیرنده|مرجع)\s*[:：#\-]?\s*(?!-?\s*\d[\d,،٬.]*[,،٬]\d{3})(?!-?\s*\d+[ \t]*(?:ریال|تومان|تومن|rial|irr|toman))[A-Za-z]{0,2}[\d\-*.]+"#)
     private static let stripLongIdsRegex = makeRegex(#"(?<![\d,،٬])\d{10,}(?![\d,،٬])"#)
 
     private static let amountPatterns: [NSRegularExpression] = [

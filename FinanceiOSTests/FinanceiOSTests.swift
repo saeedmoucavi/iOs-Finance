@@ -186,11 +186,13 @@ final class FinanceiOSTests: XCTestCase {
 
         let expectedTables: Set<String> = [
             "settings", "categories", "accounts", "transactions", "loans",
-            "installments", "assets", "asset_history", "debts", "prices", "price_history"
+            "installments", "assets", "asset_history", "debts", "prices", "price_history",
+            "savings_withdrawals", "sms_imports"
         ]
         let expectedIndexes: Set<String> = [
             "idx_tx_date", "idx_tx_kind", "idx_inst_due",
-            "idx_inst_loan", "idx_debt_dir", "idx_hist_asset"
+            "idx_inst_loan", "idx_debt_dir", "idx_hist_asset",
+            "idx_sw_date", "idx_sms_tx"
         ]
         XCTAssertEqual(masterNames(type: "table"), expectedTables)
         XCTAssertEqual(masterNames(type: "index"), expectedIndexes)
